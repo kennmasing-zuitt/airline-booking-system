@@ -55,9 +55,3 @@
         opacity: 0.11;
     }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .alon-wave {
-        animation: none;
-    }
-}
