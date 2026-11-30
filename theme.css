@@ -35,7 +35,8 @@
     --logo-slab: #122a34;
     /* veil over photos so text on them keeps AA contrast */
     --photo-veil: linear-gradient(180deg, rgba(4, 20, 26, 0.55) 0%, rgba(4, 20, 26, 0.88) 100%);
-    --glow: 55%;
+    /* primary button glow: full Primary, as the Figma Button (24:10) */
+    --glow: 100%;
     /* mode-specific bits that are not colours */
     --icon-filter: none;
     --nav-toggler-border: rgba(255, 255, 255, 0.1);
@@ -103,7 +104,7 @@
     --color-error: #ae3519;
 
     --photo-veil: linear-gradient(180deg, rgba(236, 237, 234, 0.7) 0%, rgba(236, 237, 234, 0.9) 100%);
-    --glow: 35%;
+    --glow: 70%; /* softer than Dark: the glow sits on a light ground */
     /* the icon files and the toggler icon are white; turn them ink-dark */
     --icon-filter: invert(1);
     --nav-toggler-border: var(--color-concrete);
@@ -133,7 +134,7 @@
         --color-error: #ae3519;
 
         --photo-veil: linear-gradient(180deg, rgba(236, 237, 234, 0.7) 0%, rgba(236, 237, 234, 0.9) 100%);
-        --glow: 35%;
+        --glow: 70%;
         /* the icon files and the toggler icon are white; turn them ink-dark */
         --icon-filter: invert(1);
         --nav-toggler-border: var(--color-concrete);
@@ -356,7 +357,9 @@ html:not(.js) .theme-switch {
     font-weight: 600;
     letter-spacing: 0.32em;
     text-transform: uppercase;
-    box-shadow: 0 0 24px -6px color-mix(in srgb, var(--color-primary) var(--glow), transparent);
+    /* the Figma Button (24:10) glow: blur 24, spread -6. Figma does not draw the
+       spread on this unclipped frame, so its render is a plain 24px bloom */
+    box-shadow: 0 0 24px 0 color-mix(in srgb, var(--color-primary) var(--glow), transparent);
 }
 
 .btn.flight-search-submit-btn:hover {

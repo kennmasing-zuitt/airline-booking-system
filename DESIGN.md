@@ -289,7 +289,7 @@ Key screens:
 There are no drop shadows. Depth is **light, not lift**:
 
 - Layers separate by tone: background, then surface, then surface-raised.
-- Emphasis is **glow**: the primary button and the selected seat get a soft outer bloom (`box-shadow: 0 0 24px` at 35% of their own colour), and a teal 2px focus ring gets a 12px bloom. Use at most two glowing elements in a viewport.
+- Emphasis is **glow**: the primary button gets a 24px outer bloom in Primary (`box-shadow: 0 0 24px`), at full strength in Dark, as the Figma Button, and at 70% in Light, where it is softer but still the strongest light on the page. The selected seat gets the same bloom at 35% of its own colour, and a teal 2px focus ring gets a 12px bloom. Use at most two glowing elements in a viewport.
 - Glow is static everywhere.
 
 ## Shapes
