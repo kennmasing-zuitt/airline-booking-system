@@ -1,67 +1,310 @@
-#details-content {
-    background: linear-gradient(
-        100deg,
-        var(--bg-dark) 0%,
-        var(--bg-mid) 55%,
-        #223e84 100%
+/*
+ * Hiraya destination pages (samar, antique, batanes, benguet, quezon,
+ * siquijor .html) in the "Mystical Escape" theme. One template, six pages.
+ * Load after theme.css and subpage.css. Tokens come from theme.css; see DESIGN.md.
+ */
+
+/* ---------- header: the destination name, larger than on Flight listings ---------- */
+/* one word on one line: 96px at 390 wide, 144px at 1440 wide (Figma), and never
+   wider than the column. Each page sets its name's measured Gloock metrics on
+   the h1 (in em): --name-em, the advance width with tracking ("Benguet" 4.0),
+   and --name-descent, the ink below the baseline ("Siquijor" 0.22). */
+.destination-header #common-landing-mainheading-wrapper > h1 {
+    max-width: none;
+    /* the slab-to-headline 40px is measured to the letters' tops (Figma), which
+       sit 0.13em below the stretched line box: pull the line box up by that */
+    margin-top: -0.13em;
+    /* the size the name can take in this column: 100cqi = the column width */
+    font-size: min(
+        clamp(6rem, 4.886rem + 4.571vw, 9rem),
+        calc(100cqi / (var(--name-em, 4) + 0.05))
     );
-    min-height: 100vh;
-    height: auto;
-    overflow-y: visible;
+    /* scaleY(1.45) puts the baseline 0.272em below the line box; stretched
+       descenders reach 1.45 x their depth below it. Reserve both, then 24px. */
+    margin-bottom: calc(
+        (0.272 + 1.45 * var(--name-descent, 0.22)) * 1em + var(--spacing-lg)
+    );
+    white-space: nowrap;
 }
 
-.table-label {
-    color: var(--card-title);
-    font-family: var(--font-inter);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 100%;
+.destination-header #common-landing-subheading-wrapper > p {
+    max-width: none;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.55;
 }
 
-.table-data {
-    color: var(--text-muted);
-    font-family: var(--font-inter);
-    font-size: 14px;
-    font-weight: 300;
-    line-height: 100%;
+.destination-header #common-landing-overview-wrapper > p {
+    max-width: 640px;
+    margin: var(--spacing-md) 0 0;
+    color: var(--color-text-muted) !important;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.55;
 }
 
-#details-left h4 {
-    color: var(--card-title) !important;
-    font-family: var(--font-inter);
-    font-size: 24px;
-    font-weight: 500;
-    line-height: 100%;
+/* tablets and up: the subheading is a title (Instrument Sans 20 semibold) */
+@media screen and (width >= 768px) {
+    .destination-header #common-landing-subheading-wrapper > p {
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
 }
 
-#details-table {
-    background-color: var(--bg-panel) !important;
-    border: 3px solid var(--cyan);
-    border-radius: 10px;
-}
-
-#booking-card .price {
-    color: var(--text-success) !important;
-    font-family: var(--font-inter);
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 100%;
-}
-
-#booking-card .disclaimer {
-    color: var(--text-success) !important;
-    font-family: var(--font-inter);
-    font-size: 12px;
-    font-weight: 300;
-    line-height: 100%;
-}
-
+/* ---------- content: details | 48px | booking summary ---------- */
 #details-content {
-    padding-bottom: calc(3vw + 2vh);
+    min-height: 0;
+    padding: var(--spacing-xxl) 0 96px;
+    background: var(--color-background);
 }
 
-@media (orientation: portrait) {
-    #details-content {
-        padding-bottom: calc(2vw + 3vh);
+/* the layout follows this column's width, not the screen's */
+.details-frame {
+    container: details-frame / inline-size;
+}
+
+.details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-xl);
+}
+
+.details-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    min-width: 0;
+    container: details-main / inline-size; /* sizes the grids below */
+}
+
+.details-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    min-width: 0;
+}
+
+/* section-title */
+.details-title {
+    margin: 0;
+    color: var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+}
+
+/* ---------- Flight information: info cells, 2 columns (3 when there is room) ---------- */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spacing-lg);
+    margin: 0;
+}
+
+.info-cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    min-width: 0;
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid var(--color-concrete);
+}
+
+.info-cell dt,
+.booking-summary-rows dt {
+    color: var(--color-text-muted);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+/* data-md: white DM Mono with tabular figures */
+.info-cell dd,
+.booking-summary-rows dd {
+    margin: 0;
+    color: var(--color-text-strong);
+    font-family: var(--font-data);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+}
+
+.data-caps {
+    text-transform: uppercase;
+}
+
+/* ---------- Amenities included: tiles, 1 column (2 when there is room) ---------- */
+/* every tile in a row is as tall as the tallest (grid stretch, no fixed height) */
+.amenity-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+}
+
+.amenity-tile {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: var(--color-surface);
+}
+
+.amenity-tile-photo {
+    display: block;
+    width: 100%;
+    height: 91px;
+    object-fit: cover;
+}
+
+.amenity-tile-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md);
+}
+
+.amenity-tile-body > * {
+    margin: 0;
+}
+
+/* card-title */
+.amenity-tile-title {
+    color: var(--color-text-strong);
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* caption */
+.amenity-tile-text {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* ---------- Booking summary (Destination context): the page's one magenta action ---------- */
+.booking-summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    min-width: 0;
+    padding: var(--spacing-lg);
+    border: 1px solid var(--color-concrete);
+    background-color: var(--color-surface);
+}
+
+.booking-summary > * {
+    margin: 0;
+}
+
+.booking-summary-title {
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-concrete);
+    color: var(--color-text-strong);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+.booking-summary-fare {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-concrete);
+}
+
+/* fare-price: white DM Mono; the currency code in a smaller Jura label (DESIGN.md) */
+.fare-price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--spacing-sm);
+    color: var(--color-text-strong);
+    font-family: var(--font-data);
+    font-size: 2rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.fare-currency {
+    color: var(--color-text-muted);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+}
+
+.booking-summary-class {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.booking-summary-photo {
+    display: block;
+    width: 100%;
+    height: 172px;
+    object-fit: cover;
+}
+
+.booking-summary-rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin: 0;
+}
+
+.booking-summary-rows > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    min-width: 0;
+}
+
+.booking-summary .booking-summary-action {
+    width: 100%;
+    padding-inline: var(--spacing-md);
+}
+
+/* ---------- wider columns (after the base rules they override) ---------- */
+/* details from 420px: amenity tiles 2 x 2 (long titles wrap; the row stretches) */
+@container details-main (width >= 420px) {
+    .amenity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* details from 560px: info cells in 3 columns (Figma: 600px, 3 x 184) */
+@container details-main (width >= 560px) {
+    .info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* columns from 800px (desktop): details on the left, the 312px summary on the
+   right, 48px apart. Narrower columns stack, summary last (Figma mobile). */
+@container details-frame (width >= 800px) {
+    .details-layout {
+        grid-template-columns: minmax(0, 1fr) 312px;
+        align-items: start;
+        column-gap: 48px;
     }
 }

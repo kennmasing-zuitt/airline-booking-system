@@ -9,14 +9,18 @@
             integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
             crossorigin="anonymous"
         />
+        <meta name="color-scheme" content="dark light" />
         <link rel="stylesheet" href="./index.css" />
+        <link rel="stylesheet" href="./theme.css" />
+        <link rel="stylesheet" href="./subpage.css" />
+        <link rel="stylesheet" href="./flightDetails.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Gloock&family=Instrument+Sans:wght@400;600&family=Jura:wght@500;600&display=swap"
             rel="stylesheet"
         />
-        <title>Hiraya</title>
+        <title>Samar | Hiraya</title>
         <link rel="icon" href="./images/favicon.svg" type="image/svg+xml" />
         <link rel="icon" href="./images/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="./images/apple-touch-icon.png" />
@@ -67,15 +71,15 @@
                         >
                             <li class="nav-item mt-3 mt-md-0">
                                 <a
-                                    class="nav-link active px-2 custom-hover-navlink"
-                                    aria-current="page"
+                                    class="nav-link px-2 custom-hover-navlink"
                                     href="./index.html"
                                     >Home</a
                                 >
                             </li>
                             <li class="nav-item">
                                 <a
-                                    class="nav-link px-2 custom-hover-navlink"
+                                    class="nav-link active px-2 custom-hover-navlink"
+                                    aria-current="page"
                                     href="./flightListings.html"
                                     >Flights</a
                                 >
@@ -103,358 +107,211 @@
         <main>
             <section
                 id="common-landing"
-                class="container-fluid m-0 p-0 d-flex flex-column"
+                class="container-fluid m-0 p-0 d-flex flex-column destination-header"
             >
                 <div id="common-landing-heading-wrapper">
                     <div
                         id="common-landing-mainheading-wrapper"
                         class="col-10 offset-1 col-md-8 offset-md-2"
                     >
-                        <h1>Samar</h1>
+                        <h1 style="--name-em: 3.1; --name-descent: 0.01">Samar</h1>
                     </div>
                     <div
                         id="common-landing-subheading-wrapper"
                         class="col-10 offset-1 col-md-8 offset-md-2"
                     >
-                        <h3>The Invisible Metropolis.</h3>
+                        <p>The Invisible Metropolis.</p>
                     </div>
                     <div
                         id="common-landing-overview-wrapper"
-                        class="col-10 offset-1 col-md-8 offset-md-2 pt-3"
+                        class="col-10 offset-1 col-md-8 offset-md-2"
                     >
-                        <p>Rising from the churning waters of the Pacific, Samar is the untamed, mystical heart of the Eastern Visayas. It is a land wrapped in deep shadows and brilliant light, where the boundaries between the physical world and ancient folklore blur. Known as the Philippines’ ultimate wilderness, this island does not merely offer a destination—it whispers a secret to those daring enough to listen.</p>
+                        <p>
+                            Rising from the churning waters of the Pacific, Samar is the untamed, mystical heart of the Eastern Visayas. It is a land wrapped in deep shadows and brilliant light, where the boundaries between the physical world and ancient folklore blur. Known as the Philippines’ ultimate wilderness, this island does not merely offer a destination—it whispers a secret to those daring enough to listen.
+                        </p>
                     </div>
                 </div>
             </section>
-            <section
-                id="details-content"
-            >
-                <div>
-                    <div class="d-flex flex-column flex-md-row">
-                        <div
-                            id="details-left"
-                            class="col-10 offset-1 col-md-5 offset-md-2 me-3 mt-3 mb-5 mt-md-5 mb-md-5 order-2 order-md-1"
-                        >
-                            <div id="details-table">
-                                <div class="col-12 pe-0">
-                                    <div class="p-3">
-                                        <h4 class="py-1">Flight Information</h4>
-                                        <hr class="text-light" />
-                                        <table class="table">
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <span
-                                                            class="table-label"
-                                                        >
-                                                            Airline
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span
-                                                            class="table-data"
-                                                        >
-                                                            Hiraya
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span
-                                                            class="table-label"
-                                                        >
-                                                            Departure
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span
-                                                            class="table-data"
-                                                        >
-                                                            September 30, 2026
-                                                        </span>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <span
-                                                            class="table-label"
-                                                        >
-                                                            Flight Number
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span
-                                                            class="table-data"
-                                                        >
-                                                            KDM 6704
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span
-                                                            class="table-label"
-                                                        >
-                                                            Time
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span
-                                                            class="table-data"
-                                                        >
-                                                            6:20 AM
-                                                        </span>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <span
-                                                            class="table-label"
-                                                        >
-                                                            Route
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span
-                                                            class="table-data"
-                                                        >
-                                                            Manila - Samar
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span
-                                                            class="table-label"
-                                                        >
-                                                            Arrival
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span
-                                                            class="table-data"
-                                                        >
-                                                            7:40 AM
-                                                        </span>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <span
-                                                            class="table-label"
-                                                        >
-                                                            Aircraft
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span
-                                                            class="table-data"
-                                                        >
-                                                            Airbus A320
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span
-                                                            class="table-label"
-                                                        >
-                                                            Duration
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span
-                                                            class="table-data"
-                                                        >
-                                                            1h 20m
-                                                        </span>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="amenities pt-5">
-                                <h4 class="text-light pb-3">Amenities Included</h4>
-                                <div class="d-flex flex-column flex-md-row mb-md-3">
-                                    <div
-                                        class="col-12 col-md-6 me-md-2 common-card text-center flex-fill"
-                                    >
-                                        <div
-                                            class="card border-0 bg-transparent rounded-0"
-                                        >
-                                            <img
-                                                src="./images/luggage-card.webp"
-                                                class="card-img-top img-fluid"
-                                                alt="luggage"
-                                            />
-                                            <div class="card-body">
-                                                <h5 class="card-title p-1 m-1">
-                                                    Cabin Baggage
-                                                </h5>
-                                                <p class="card-text">
-                                                    7kg cabin baggage included.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="col-12 col-md-6 ms-md-2 common-card text-center flex-fill"
-                                    >
-                                        <div
-                                            class="card border-0 bg-transparent rounded-0"
-                                        >
-                                            <img
-                                                src="./images/lounge-card.webp"
-                                                class="card-img-top img-fluid"
-                                                alt="lounge"
-                                            />
-                                            <div class="card-body">
-                                                <h5 class="card-title p-1 m-1">
-                                                    Lounge Access
-                                                </h5>
-                                                <p class="card-text">
-                                                    Relax in comfort before your
-                                                    flight.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="d-flex flex-column flex-md-row mt-md-3">
-                                    <div
-                                        class="col-12 col-md-6 me-md-2 common-card text-center flex-fill"
-                                    >
-                                        <div
-                                            class="card border-0 bg-transparent rounded-0"
-                                        >
-                                            <img
-                                                src="./images/seat-card.webp"
-                                                class="card-img-top img-fluid"
-                                                alt="seat"
-                                            />
-                                            <div class="card-body">
-                                                <h5 class="card-title p-1 m-1">
-                                                    Comfort Seating
-                                                </h5>
-                                                <p class="card-text">
-                                                    Ergonomic seats for a
-                                                    relaxing trip.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="col-12 col-md-6 ms-md-2 common-card text-center flex-fill"
-                                    >
-                                        <div
-                                            class="card border-0 bg-transparent rounded-0"
-                                        >
-                                            <img
-                                                src="./images/meal-card.webp"
-                                                class="card-img-top img-fluid"
-                                                alt="meal"
-                                            />
-                                            <div class="card-body">
-                                                <h5 class="card-title p-1 m-1">
-                                                    Complimentary Meal
-                                                </h5>
-                                                <p class="card-text">
-                                                    Enjoy meals during your
-                                                    flight.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            id="booking-summary"
-                            class="col-10 offset-1 col-md-3 offset-md-0 ms-md-3 mt-5 mb-3 mt-md-5 mb-md-5 order-1 order-md-2"
-                        >
-                            <div
-                                id="booking-card"
-                                class="card border-0 bg-transparent rounded-5"
+            <section id="details-content" class="container-fluid m-0 px-0">
+                <div class="col-10 offset-1 col-md-8 offset-md-2 details-frame">
+                    <div class="details-layout">
+                        <div class="details-main">
+                            <section
+                                class="details-section"
+                                aria-labelledby="flight-information-title"
                             >
-                                <div class="card-header px-3">
-                                    <h4 class="pt-3">Booking Summary</h4>
-                                    <hr class="text-light" />
-                                </div>
-                                <div class="card-body">
-                                    <h4 class="price">&#8369;2500</h4>
-                                    <p class="disclaimer pb-3">Economy Class</p>
-                                    <hr class="text-light" />
-                                    <div>
-                                        <div class="pb-3">
-                                            <img
-                                                src="./images/samar-details.webp"
-                                                alt="Samar scenery"
-                                                class="img-fluid"
-                                            />
-                                        </div>
-                                        <div class="pb-2">
-                                            <span class="card-link"
-                                                >Flight</span
-                                            >
-                                            <h4 class="card-title">Samar</h4>
-                                        </div>
-                                        <div class="py-2">
-                                            <span class="card-link">Route</span>
-                                            <h4 class="card-title">
-                                                Manila - Samar
-                                            </h4>
-                                        </div>
-                                        <div class="py-2">
-                                            <span class="card-link"
-                                                >Departure Date</span
-                                            >
-                                            <h4 class="card-title">
-                                                September 30, 2026
-                                            </h4>
-                                        </div>
-                                        <div class="py-2">
-                                            <span class="card-link"
-                                                >Duration</span
-                                            >
-                                            <h4 class="card-title">1h 20m</h4>
-                                        </div>
+                                <h2 id="flight-information-title" class="details-title">
+                                    Flight information
+                                </h2>
+                                <dl class="info-grid">
+                                    <div class="info-cell">
+                                        <dt>Airline</dt>
+                                        <dd>Hiraya</dd>
                                     </div>
-                                    <div class="pt-3 pb-1">
-                                        <a href="./bookingSamar.html" class="btn w-100 flight-search-submit-btn">
-                                            Book Flight
-                                        </a>
+                                    <div class="info-cell">
+                                        <dt>Flight number</dt>
+                                        <dd>KDM 6704</dd>
                                     </div>
-                                </div>
-                            </div>
+                                    <div class="info-cell">
+                                        <dt>Aircraft</dt>
+                                        <dd>Airbus A320</dd>
+                                    </div>
+                                    <div class="info-cell">
+                                        <dt>Route</dt>
+                                        <dd class="data-caps">Manila — Samar</dd>
+                                    </div>
+                                    <div class="info-cell">
+                                        <dt>Departure</dt>
+                                        <dd>
+                                            <time datetime="2026-09-30">30 SEP 2026</time>
+                                        </dd>
+                                    </div>
+                                    <div class="info-cell">
+                                        <dt>Time</dt>
+                                        <dd><time datetime="06:20">06:20</time></dd>
+                                    </div>
+                                    <div class="info-cell">
+                                        <dt>Arrival</dt>
+                                        <dd><time datetime="07:40">07:40</time></dd>
+                                    </div>
+                                    <div class="info-cell">
+                                        <dt>Duration</dt>
+                                        <dd><time datetime="PT1H20M">1H 20M</time></dd>
+                                    </div>
+                                </dl>
+                            </section>
+                            <section
+                                class="details-section"
+                                aria-labelledby="amenities-title"
+                            >
+                                <h2 id="amenities-title" class="details-title">
+                                    Amenities included
+                                </h2>
+                                <ul class="amenity-grid list-unstyled m-0">
+                                    <li class="amenity-tile">
+                                        <img
+                                            src="./images/luggage-card.webp"
+                                            class="amenity-tile-photo"
+                                            alt="luggage"
+                                        />
+                                        <div class="amenity-tile-body">
+                                            <h3 class="amenity-tile-title">Cabin baggage</h3>
+                                            <p class="amenity-tile-text">7 kg cabin baggage included.</p>
+                                        </div>
+                                    </li>
+                                    <li class="amenity-tile">
+                                        <img
+                                            src="./images/lounge-card.webp"
+                                            class="amenity-tile-photo"
+                                            alt="lounge"
+                                        />
+                                        <div class="amenity-tile-body">
+                                            <h3 class="amenity-tile-title">Lounge access</h3>
+                                            <p class="amenity-tile-text">Relax in comfort before your flight.</p>
+                                        </div>
+                                    </li>
+                                    <li class="amenity-tile">
+                                        <img
+                                            src="./images/seat-card.webp"
+                                            class="amenity-tile-photo"
+                                            alt="seat"
+                                        />
+                                        <div class="amenity-tile-body">
+                                            <h3 class="amenity-tile-title">Comfort seating</h3>
+                                            <p class="amenity-tile-text">Ergonomic seats for a relaxing trip.</p>
+                                        </div>
+                                    </li>
+                                    <li class="amenity-tile">
+                                        <img
+                                            src="./images/meal-card.webp"
+                                            class="amenity-tile-photo"
+                                            alt="meal"
+                                        />
+                                        <div class="amenity-tile-body">
+                                            <h3 class="amenity-tile-title">Complimentary meal</h3>
+                                            <p class="amenity-tile-text">Enjoy meals during your flight.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </section>
                         </div>
+                        <aside
+                            class="booking-summary"
+                            aria-labelledby="booking-summary-title"
+                        >
+                            <h2 id="booking-summary-title" class="booking-summary-title">
+                                Booking summary
+                            </h2>
+                            <p class="booking-summary-fare">
+                                <span class="fare-price"
+                                    ><span class="fare-currency">PHP</span>
+                                    <span class="fare-amount">2,500</span></span
+                                >
+                                <span class="booking-summary-class">Economy class</span>
+                            </p>
+                            <img
+                                src="./images/samar-details.webp"
+                                alt="Samar scenery"
+                                class="booking-summary-photo"
+                            />
+                            <dl class="booking-summary-rows">
+                                <div>
+                                    <dt>Flight</dt>
+                                    <dd>Samar</dd>
+                                </div>
+                                <div>
+                                    <dt>Route</dt>
+                                    <dd class="data-caps">Manila — Samar</dd>
+                                </div>
+                                <div>
+                                    <dt>Departure date</dt>
+                                    <dd>
+                                        <time datetime="2026-09-30">30 SEP 2026</time>
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt>Duration</dt>
+                                    <dd><time datetime="PT1H20M">1H 20M</time></dd>
+                                </div>
+                            </dl>
+                            <a
+                                href="./bookingSamar.html"
+                                class="btn flight-search-submit-btn booking-summary-action"
+                                >Book flight</a
+                            >
+                        </aside>
                     </div>
                 </div>
             </section>
         </main>
-        <footer id="footer-subpage" class="container-fluid m-0 p-0">
-            <div id="last-footer-subpage" class="col-10 offset-1 col-md-8 offset-md-2">
-                <div
-                    class="d-flex flex-column flex-md-row align-items-md-start"
-                >
-                    <div class="col-12 col-md-8 pt-3">
-                        <ul
-                            class="list-unstyled d-flex flex-column flex-md-row flex-wrap mb-3"
-                        >
-                            <li class="footer-link me-md-3">
-                                <a href="./contact.html">Contact us</a>
-                            </li>
-                            <li class="footer-link mx-md-3">Privacy Policy</li>
-                            <li class="footer-link mx-md-3">Terms and Conditions</li>
-                        </ul>
-
-                        <p id="copyright" class="my-4 my-md-0 text-center text-md-start">
-                            © 2026 The Hiraya Group. All Rights Reserved.
-                        </p>
-                    </div>
-
-                    <div class="d-none d-md-flex col-md-4 justify-content-end">
-                        <div id="footer-logo-other-wrapper">
-                            <img
-                                src="./images/hirayaLogo.png"
-                                class="img-fluid h-50 w-auto mx-3 mt-3"
-                                alt="Hiraya logo"
-                            />
-                        </div>
-                    </div>
+        <footer id="footer-subpage" class="container-fluid m-0 px-0">
+            <div
+                id="last-footer-subpage"
+                class="col-10 offset-1 col-md-8 offset-md-2"
+            >
+                <div class="footer-subpage-text">
+                    <ul class="list-unstyled footer-subpage-links">
+                        <li class="footer-link">
+                            <a href="./contact.html">Contact us</a>
+                        </li>
+                        <li class="footer-link">Privacy Policy</li>
+                        <li class="footer-link">Terms and Conditions</li>
+                    </ul>
+                    <p id="copyright">
+                        © 2026 The Hiraya Group. All Rights Reserved.
+                    </p>
+                </div>
+                <div id="footer-logo-other-wrapper" class="d-none d-md-flex">
+                    <img
+                        src="./images/hirayaLogoSymbol.png"
+                        alt=""
+                        class="footer-logo-symbol"
+                    />
+                    <img
+                        src="./images/hirayaLogoText.png"
+                        alt="Hiraya logo"
+                        class="footer-logo-text"
+                    />
                 </div>
             </div>
         </footer>
