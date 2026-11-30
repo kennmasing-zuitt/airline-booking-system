@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/kennmasing-zuitt/airline-booking-system/compare/v1.1.1...v1.1.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* visible wave drift (120 px over 20 s each way) ([#22](https://github.com/kennmasing-zuitt/airline-booking-system/issues/22)) ([91ff866](https://github.com/kennmasing-zuitt/airline-booking-system/commit/91ff8660ec12de711189047d8bbd78762b37238c))
+
 ## [1.1.1](https://github.com/kennmasing-zuitt/airline-booking-system/compare/v1.1.0...v1.1.1) (2026-11-30)
 
 
