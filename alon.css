@@ -25,8 +25,8 @@
 
 .alon-wave {
     position: absolute;
-    /* 16px larger on every side, so no edge shows while it drifts */
-    inset: -16px;
+    /* 64px larger on every side, so no edge shows while it drifts */
+    inset: -64px;
     z-index: 1;
     pointer-events: none;
     background-color: var(--color-text-strong);
@@ -34,17 +34,18 @@
     mask: url("./images/alon-wave.svg") right bottom / cover no-repeat;
     opacity: 0.2;
     /* slow drift: transform only, endless */
-    animation: alon-drift 40s ease-in-out infinite alternate;
+    animation: alon-drift 20s ease-in-out infinite alternate;
 }
 
-/* 24px left and 12px up in total, centred on the resting place so the layer
-   never moves more than 12px (inside its 16px margin) and no edge shows */
+/* 120px left and 60px up in total over 20s (about 6px a second, visible),
+   centred on the resting place so the layer never moves more than 60px
+   (inside its 64px margin) and no edge shows */
 @keyframes alon-drift {
     from {
-        transform: translate3d(12px, 6px, 0);
+        transform: translate3d(60px, 30px, 0);
     }
     to {
-        transform: translate3d(-12px, -6px, 0);
+        transform: translate3d(-60px, -30px, 0);
     }
 }
 
