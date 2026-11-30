@@ -141,11 +141,17 @@ hr {
     border-bottom: 1px solid var(--color-concrete) !important;
 }
 
-#logo-wrapper,
+/* the header slab hangs from the top edge: teal line at its bottom */
+#logo-wrapper {
+    background-color: var(--logo-slab);
+    box-shadow: inset 0 -2px 0 var(--color-secondary);
+}
+
+/* the footer slabs stand on the bottom edge: teal line on top */
 #footer-logo-wrapper,
 #footer-logo-other-wrapper {
     background-color: var(--logo-slab);
-    box-shadow: inset 0 -2px 0 var(--color-secondary);
+    box-shadow: inset 0 2px 0 var(--color-secondary);
 }
 
 #navbar .nav-link {
