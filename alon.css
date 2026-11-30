@@ -1,0 +1,63 @@
+/*
+ * Alon ng titik: the Baybayin wave behind the Home hero (#landing) and every
+ * subpage header (#common-landing). One decorative layer per header:
+ *   <div class="alon-wave" aria-hidden="true"></div> as the header's first child.
+ * The pattern is an SVG used as a mask, so its colour follows the theme
+ * (--color-text-strong) and its strength is the layer's opacity.
+ * images/alon-wave.svg (1600x1000) from 768px up, images/alon-wave-mobile.svg
+ * (560x900) below; both come from wave.py (HIRAYA-8, kept out of the site).
+ * Load after theme.css on all 17 pages.
+ */
+
+#landing,
+#common-landing {
+    position: relative;
+    overflow: hidden; /* clips the drifting layer; the logo slab lives in the navbar */
+    isolation: isolate;
+}
+
+/* header content sits above the wave */
+#landing > :not(.alon-wave),
+#common-landing > :not(.alon-wave) {
+    position: relative;
+    z-index: 2;
+}
+
+.alon-wave {
+    position: absolute;
+    /* 16px larger on every side, so no edge shows while it drifts */
+    inset: -16px;
+    z-index: 1;
+    pointer-events: none;
+    background-color: var(--color-text-strong);
+    -webkit-mask: url("./images/alon-wave.svg") right bottom / cover no-repeat;
+    mask: url("./images/alon-wave.svg") right bottom / cover no-repeat;
+    opacity: 0.2;
+    /* slow drift: transform only, endless */
+    animation: alon-drift 40s ease-in-out infinite alternate;
+}
+
+/* 24px left and 12px up in total, centred on the resting place so the layer
+   never moves more than 12px (inside its 16px margin) and no edge shows */
+@keyframes alon-drift {
+    from {
+        transform: translate3d(12px, 6px, 0);
+    }
+    to {
+        transform: translate3d(-12px, -6px, 0);
+    }
+}
+
+@media (width < 768px) {
+    .alon-wave {
+        -webkit-mask-image: url("./images/alon-wave-mobile.svg");
+        mask-image: url("./images/alon-wave-mobile.svg");
+        opacity: 0.11;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .alon-wave {
+        animation: none;
+    }
+}

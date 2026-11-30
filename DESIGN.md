@@ -314,7 +314,7 @@ There are no drop shadows. Depth is **light, not lift**:
 - **`alert-error`:** a surface-raised bar with ember text and an icon. Used for payment declines and sold-out fares.
 - **`nav-link` / `nav-link-active`:** tracked Jura labels in the top bar. The active link is Text Strong with a 2px teal line 8px under the word. The line spans the word only, from the first letter to the last (not the link's padding, not the trailing letter-spacing, not the full-width row of the phone menu).
 - **`theme-switch`:** the colour-mode switch, a radio group "Colour mode" of three 32px icon buttons (screen, sun, moon: "Use device setting", "Light mode", "Dark mode") in one 1px Concrete frame with square corners. Icons are Text Muted; the selected one gets a Surface fill, a teal icon and a 2px teal bottom line, the same language as the active nav link. Never magenta, because changing the mode is not a primary action; its focus ring is teal too. Arrow keys move the choice. On desktop it sits after the last nav link behind a 1px Concrete divider, right edge on the grid line; on phones and tablets it sits in the top bar, 8px left of the menu button, so it is reachable without opening the menu.
-- **`hero-search` / `hero-search-band`:** the dusk gradient (Dusk Indigo to Dusk Violet) with the hollow, stretched headline.
+- **`hero-search` / `hero-search-band`:** the dusk gradient (Dusk Indigo to Dusk Violet) with the hollow, stretched headline. Every subpage header uses the same smooth gradient. Behind the headline sits a faint Baybayin wave (Text Strong at 20% opacity, 11% on phones; `alon.css`) that drifts slowly (24 by 12px over 40s, back and forth) and stays still when the device asks for reduced motion.
 
 ## Do's and Don'ts
 
