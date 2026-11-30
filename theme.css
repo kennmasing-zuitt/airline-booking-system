@@ -1,8 +1,11 @@
 /*
  * Hiraya — "Mystical Escape" theme.
  * Source of truth: DESIGN.md (repo root). Figma: "Hiraya — Mystical Escape Theme".
- * Load AFTER bootstrap.min.css and index.css. Dark is the default; Light follows the
- * visitor's system setting (prefers-color-scheme).
+ * Load AFTER bootstrap.min.css and index.css. Dark is the default. Light applies when the
+ * visitor picks Light in the colour-mode switch (data-theme="light" on <html>), or when no
+ * choice is saved and the device prefers light; data-theme="dark" keeps Dark on a light device.
+ * Mode-specific rules read tokens only, so the two token blocks below are the one place
+ * that knows the mode.
  * This file holds the tokens and the parts shared by every page (base, nav, buttons,
  * fields, cards, footer). Page-specific rules live in their own file (home.css).
  */
@@ -33,6 +36,12 @@
     /* veil over photos so text on them keeps AA contrast */
     --photo-veil: linear-gradient(180deg, rgba(4, 20, 26, 0.55) 0%, rgba(4, 20, 26, 0.88) 100%);
     --glow: 55%;
+    /* mode-specific bits that are not colours */
+    --icon-filter: none;
+    --nav-toggler-border: rgba(255, 255, 255, 0.1);
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300f5d4' stroke-width='1.5'/%3E%3C/svg%3E");
+    /* Text Muted on light Concrete is 4.05:1, so labels on concrete switch to Text in Light */
+    --label-on-concrete: var(--color-text-muted);
 
     --font-display: "Gloock", Georgia, serif;
     --font-body: "Instrument Sans", system-ui, sans-serif;
@@ -69,9 +78,41 @@
     --font-archivo: var(--font-display);
 }
 
-/* ---------- tokens: Light ("Daylight Concrete") ---------- */
+/* ---------- tokens: Light ("Daylight Concrete") ----------
+ * Two selectors, one set of values: a CSS selector list can't combine "attribute set" with
+ * "no attribute AND a media query", so the block is written twice. Keep them identical
+ * (the forced-Light and System-on-a-light-device screenshots must match pixel for pixel). */
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --color-primary: #be1194;
+    --color-primary-signal: #a30f7e;
+    --color-on-primary: #ffffff;
+    --color-secondary: #00756a;
+    --color-on-secondary: #ffffff;
+    --color-background: #ecedea;
+    --color-surface: #f6f7f4;
+    --color-surface-raised: #ffffff;
+    --color-concrete: #d3d1cb;
+    --color-concrete-light: #63616b;
+    --color-dusk-indigo: #ded6f3;
+    --color-dusk-violet: #cbb8ea;
+    --color-text: #1f3036;
+    --color-text-strong: #04141a;
+    --color-text-muted: #53646a;
+    --color-error: #ae3519;
+
+    --photo-veil: linear-gradient(180deg, rgba(236, 237, 234, 0.7) 0%, rgba(236, 237, 234, 0.9) 100%);
+    --glow: 35%;
+    /* the icon files and the toggler icon are white; turn them ink-dark */
+    --icon-filter: invert(1);
+    --nav-toggler-border: var(--color-concrete);
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300756a' stroke-width='1.5'/%3E%3C/svg%3E");
+    --label-on-concrete: var(--color-text);
+}
+
 @media (prefers-color-scheme: light) {
-    :root {
+    :root:not([data-theme]) {
         color-scheme: light;
 
         --color-primary: #be1194;
@@ -93,6 +134,11 @@
 
         --photo-veil: linear-gradient(180deg, rgba(236, 237, 234, 0.7) 0%, rgba(236, 237, 234, 0.9) 100%);
         --glow: 35%;
+        /* the icon files and the toggler icon are white; turn them ink-dark */
+        --icon-filter: invert(1);
+        --nav-toggler-border: var(--color-concrete);
+        --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300756a' stroke-width='1.5'/%3E%3C/svg%3E");
+        --label-on-concrete: var(--color-text);
     }
 }
 
@@ -165,7 +211,23 @@ hr {
 
 #navbar .nav-link.active {
     color: var(--color-text-strong) !important;
-    box-shadow: inset 0 -2px 0 var(--color-secondary);
+}
+
+/* the active line sits under the word only (not the link's padding or the full-width
+   phone menu row) and stops at the last letter, not its trailing letter-spacing;
+   8px under the text box, at the bottom of the link box as before */
+#navbar .nav-link-text {
+    position: relative;
+}
+
+#navbar .nav-link.active .nav-link-text::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + var(--spacing-sm));
+    left: 0;
+    right: 0.32em;
+    height: 2px;
+    background-color: var(--color-secondary);
 }
 
 #navbar .nav-link:hover,
@@ -184,13 +246,96 @@ hr {
     }
 }
 
-@media (prefers-color-scheme: light) {
-    .navbar-dark .navbar-toggler {
-        border-color: var(--color-concrete);
+.navbar-dark .navbar-toggler {
+    border-color: var(--nav-toggler-border);
+}
+
+.navbar-dark .navbar-toggler-icon {
+    filter: var(--icon-filter);
+}
+
+/* ---------- colour-mode switch (System / Light / Dark) ---------- */
+/* without JavaScript the site follows the device as before, and the switch stays hidden */
+html:not(.js) .theme-switch {
+    display: none;
+}
+
+.theme-switch {
+    display: flex;
+    padding: 1px;
+    border: 1px solid var(--color-concrete);
+    border-radius: var(--radius-none);
+}
+
+.theme-switch button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-none);
+    background-color: transparent;
+    color: var(--color-text-muted);
+}
+
+.theme-switch button:hover {
+    color: var(--color-secondary);
+}
+
+/* teal, not magenta: changing the colour mode is not a primary action */
+.theme-switch button:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--color-secondary) !important;
+    outline-offset: 2px;
+}
+
+/* the selected option follows <html data-theme>, so it is right from the first paint */
+:root:not([data-theme]) .theme-switch [data-theme-value="system"],
+:root[data-theme="light"] .theme-switch [data-theme-value="light"],
+:root[data-theme="dark"] .theme-switch [data-theme-value="dark"] {
+    border-bottom: 2px solid var(--color-secondary);
+    background-color: var(--color-surface);
+    color: var(--color-secondary);
+}
+
+/* desktop: after the last link, 8px, a 1px Concrete divider in a 25px slot, 8px, then the
+   switch; its right edge takes the links' old right edge on the grid line */
+@media (width >= 992px) {
+    .theme-switch {
+        position: relative;
+        margin-left: 41px;
     }
 
-    .navbar-dark .navbar-toggler-icon {
-        filter: invert(1);
+    .theme-switch::before {
+        content: "";
+        position: absolute;
+        top: calc(50% - 10px);
+        left: -22px;
+        width: 1px;
+        height: 20px;
+        background-color: var(--color-concrete);
+    }
+}
+
+/* phones and tablets: in the top bar, 8px left of the menu button, menu closed or open */
+@media (width < 992px) {
+    .theme-switch {
+        order: -1;
+        margin-left: auto;
+    }
+
+    .js #navbar .navbar-toggler {
+        margin-left: var(--spacing-sm) !important;
+    }
+}
+
+/* narrow phones (320–359px): 24px-wide options keep the switch clear of the logo slab */
+@media (width < 360px) {
+    .theme-switch button {
+        width: 24px;
     }
 }
 
@@ -282,15 +427,9 @@ hr {
 select.form-control {
     appearance: none;
     padding-right: 2.5rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300f5d4' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-image: var(--select-arrow);
     background-repeat: no-repeat;
     background-position: right 1rem center;
-}
-
-@media (prefers-color-scheme: light) {
-    select.form-control {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300756a' stroke-width='1.5'/%3E%3C/svg%3E");
-    }
 }
 
 /* ---------- cards ---------- */
@@ -335,10 +474,8 @@ select.form-control {
     line-height: 1.5;
 }
 
-@media (prefers-color-scheme: light) {
-    .arrow-next {
-        filter: invert(1);
-    }
+.arrow-next {
+    filter: var(--icon-filter);
 }
 
 /* ---------- footer ---------- */
@@ -362,17 +499,12 @@ select.form-control {
     height: 24px;
     opacity: 0.9;
     transition: opacity 0.2s ease;
+    /* the icon files are white; Light turns them ink-dark */
+    filter: var(--icon-filter);
 }
 
 .socials a:hover .social-icon {
     opacity: 1;
-}
-
-@media (prefers-color-scheme: light) {
-    /* the icon files are white; turn them ink-dark on the light footer */
-    .social-icon {
-        filter: invert(1);
-    }
 }
 
 #footer-main,

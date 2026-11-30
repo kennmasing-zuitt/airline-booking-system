@@ -58,21 +58,15 @@
     margin: 0;
 }
 
+/* Text Muted in Dark; Text in Light, where Text Muted on Concrete is only 4.05:1 (token in theme.css) */
 .boarding-pass-label {
-    color: var(--color-text-muted);
+    color: var(--label-on-concrete);
     font-family: var(--font-label);
     font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: 0.32em;
     text-transform: uppercase;
-}
-
-/* Text Muted on light Concrete is 4.05:1; Text keeps the label at AA (8.96:1) */
-@media (prefers-color-scheme: light) {
-    .boarding-pass-label {
-        color: var(--color-text);
-    }
 }
 
 /* data-lg */

@@ -171,6 +171,22 @@ components:
   step-indicator-active:
     backgroundColor: "{colors.background}"
     textColor: "{colors.primary}"
+  nav-link:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.text}"
+    typography: "{typography.label}"
+    padding: 8px
+  nav-link-active:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.text-strong}"
+  theme-switch:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.text-muted}"
+    rounded: "{rounded.none}"
+    size: 32px
+  theme-switch-selected:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.secondary}"
   section-title:
     backgroundColor: "{colors.background}"
     textColor: "{colors.text-strong}"
@@ -230,7 +246,7 @@ Every text pairing in the components is at least WCAG AA (4.5:1).
 
 ### Light mode ("Daylight Concrete")
 
-The front matter holds the Dark values, which are the default. Light mode uses the same token names with daylight values and follows the visitor's system setting (`prefers-color-scheme: light`). Ando concrete at noon: the neons are deepened so they work as fills with white text and as text on light grey. Every component text pair is still at least 4.5:1; the lowest is 4.83:1 (primary on background).
+The front matter holds the Dark values, which are the default. Light mode uses the same token names with daylight values. Which mode shows is the visitor's choice in the colour-mode switch (see Components): **System** (the default) follows the device setting (`prefers-color-scheme`), **Light** and **Dark** override it. Ando concrete at noon: the neons are deepened so they work as fills with white text and as text on light grey. Every component text pair is still at least 4.5:1; the lowest is 4.83:1 (primary on background).
 
 - **primary** #BE1194 · **primary-signal** #A30F7E · **on-primary** #FFFFFF (5.68:1 on primary)
 - **secondary** #00756A · **on-secondary** #FFFFFF (5.6:1)
@@ -242,7 +258,9 @@ The front matter holds the Dark values, which are the default. Light mode uses t
 
 The logo slab stays dark in both modes on purpose, because the logo art is white. The header slab hangs from the top edge with its teal line at the bottom; the footer slab stands on the bottom edge with its teal line on top. The social icons are white files; in Light mode they are inverted to ink.
 
-In code the tokens live in `theme.css` as `--color-*` custom properties (Dark in `:root`, Light in a `prefers-color-scheme` block), with the site's older variable names pointed at them. Figma file: "Hiraya — Mystical Escape Theme" (variables in a `Color` collection with Dark and Light modes).
+In code the tokens live in `theme.css` as `--color-*` custom properties, with the site's older variable names pointed at them. Dark is in `:root`. Light is one set of values written for two selectors: `:root[data-theme="light"]` (the visitor chose Light) and `:root:not([data-theme])` inside `@media (prefers-color-scheme: light)` (System on a light device); `data-theme="dark"` keeps Dark on a light device. Each block also sets `color-scheme`, so form controls and scrollbars match. Rules that differ by mode but aren't colours (icon inversion, the select arrow, the toggler border, labels on concrete) read tokens too (`--icon-filter`, `--select-arrow`, `--nav-toggler-border`, `--label-on-concrete`), so page CSS never needs a mode block of its own.
+
+The choice is saved in `localStorage` (`hiraya-theme`: `light` or `dark`; System removes it) and set as `data-theme` on `<html>` by a small inline script at the top of each page's `<head>`, before any stylesheet, so a page never flashes the wrong mode. `theme-switch.js` handles the switch itself. Without JavaScript the site follows the device, as before, and the switch is hidden. Figma file: "Hiraya — Mystical Escape Theme" (variables in a `Color` collection with Dark and Light modes).
 
 ## Typography
 
@@ -294,6 +312,8 @@ There are no drop shadows. Depth is **light, not lift**:
 - **`section-title`, `card-title`, `caption`:** Gloock headline for section heads, Instrument Sans title inside cards, muted body-sm for help text.
 - **`boarding-pass` / `booking-ref`:** a concrete slab with the reference in Primary Signal, split by the teal slit.
 - **`alert-error`:** a surface-raised bar with ember text and an icon. Used for payment declines and sold-out fares.
+- **`nav-link` / `nav-link-active`:** tracked Jura labels in the top bar. The active link is Text Strong with a 2px teal line 8px under the word. The line spans the word only, from the first letter to the last (not the link's padding, not the trailing letter-spacing, not the full-width row of the phone menu).
+- **`theme-switch`:** the colour-mode switch, a radio group "Colour mode" of three 32px icon buttons (screen, sun, moon: "Use device setting", "Light mode", "Dark mode") in one 1px Concrete frame with square corners. Icons are Text Muted; the selected one gets a Surface fill, a teal icon and a 2px teal bottom line, the same language as the active nav link. Never magenta, because changing the mode is not a primary action; its focus ring is teal too. Arrow keys move the choice. On desktop it sits after the last nav link behind a 1px Concrete divider, right edge on the grid line; on phones and tablets it sits in the top bar, 8px left of the menu button, so it is reachable without opening the menu.
 - **`hero-search` / `hero-search-band`:** the dusk gradient (Dusk Indigo to Dusk Violet) with the hollow, stretched headline.
 
 ## Do's and Don'ts
@@ -303,7 +323,7 @@ There are no drop shadows. Depth is **light, not lift**:
 - Set every time, price, code and seat number in DM Mono with tabular figures.
 - Align to the hard left column edge and balance with an open area on the opposite side.
 - Pair every state (error, taken, selected) with text or an icon, never colour alone.
-- Follow `prefers-color-scheme` for Light and Dark; never hard-code a hex in page CSS, use the `--color-*` tokens.
+- Follow the visitor's colour-mode choice, and the device (`prefers-color-scheme`) when it is System; never hard-code a hex in page CSS, use the `--color-*` tokens.
 
 **Don't**
 - Don't put white text on magenta (3.2:1). Use ink.
