@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Hiraya
-description: Airline booking in the "Mystical Escape" language. Still concrete calm, one portal of neon light, and the trip as a threshold.
+description: Airline booking in the "Mystical Escape" language. Still concrete calm, one burst of neon light, and the trip as a threshold.
 colors:
   primary: "#FF2BD6"
   primary-signal: "#FF7AE6"
@@ -208,7 +208,7 @@ Three ideas from the canvas carry over into the product:
 
 - **Light sets the hierarchy, not labels.** Brightness ranks things: magenta is the hottest, teal is next, pale text is the base, and concrete grey recedes.
 - **Asymmetric but fixed in place.** A strict grid with hard left edges. Heavy masses (results, seat map) sit on one side, and open space sits on the other.
-- **Loud but minimal type.** One huge hollow serif word per screen. Everything else is short tracked labels and monospace data, never paragraphs.
+- **Loud but minimal type.** One huge hollow serif headline per screen. Everything else is short tracked labels and monospace data, never paragraphs.
 
 The product does need things the poster didn't: readable body text, form errors, and dense data. The extensions below cover them without breaking the mood.
 
@@ -216,7 +216,7 @@ The product does need things the poster didn't: readable body text, form errors,
 
 The palette is the canvas palette, with roles assigned.
 
-- **Primary, Neon Magenta (#FF2BD6):** the portal rim. Used only for the **one primary action per screen** ("Search flights", "Continue", "Pay") and the active step. Text on magenta is always **ink (#04141A)**, at 5.86:1. White on magenta is only 3.2:1, so it is not allowed.
+- **Primary, Neon Magenta (#FF2BD6):** the hottest light. Used only for the **one primary action per screen** ("Search flights", "Continue", "Pay") and the active step. Text on magenta is always **ink (#04141A)**, at 5.86:1. White on magenta is only 3.2:1, so it is not allowed.
 - **Primary Signal (#FF7AE6):** a lighter magenta for magenta *text* and focus rings on dark surfaces: hover state, selected flight time, booking reference. 8.19:1 on the background.
 - **Secondary, Neon Teal (#00F5D4):** the radial lines. Used for routes, links, the selected seat, and other "you are here" markers. 13.4:1 on the background, and ink text on teal is 13.4:1.
 - **Background, Ocean (#04141A):** the calm near-black water. The default page.
@@ -224,7 +224,7 @@ The palette is the canvas palette, with roles assigned.
 - **Concrete (#2A2D33) / Concrete Light (#8E8C9C):** the Ando wall. Concrete is the material for physical things: seats and the boarding pass. Concrete Light marks unavailable items (taken seats, sold-out fares) at 4.54–5.7:1.
 - **Dusk Indigo (#140E3A) / Dusk Violet (#3E1A5C):** the sky. Used only in the search hero, as a vertical indigo-to-violet gradient. Never behind small text.
 - **Text (#C4ECE8), Text Strong (#FFFFFF), Text Muted (#8AA7B0):** pale teal-white body text; white for prices, times and headings; muted for labels and help text (5.86:1 on surface-raised, the darkest pairing used).
-- **Error (#FF7A5C):** the **one deliberate addition** to the canvas palette. Magenta is the action colour, so an error can't also be magenta. A warm ember reads as a warning without competing with the portal. It is 5.82:1 on surface-raised and is always paired with an icon and words.
+- **Error (#FF7A5C):** the **one deliberate addition** to the canvas palette. Magenta is the action colour, so an error can't also be magenta. A warm ember reads as a warning without competing with the primary action. It is 5.82:1 on surface-raised and is always paired with an icon and words.
 
 Every text pairing in the components is at least WCAG AA (4.5:1).
 
@@ -240,26 +240,26 @@ The front matter holds the Dark values, which are the default. Light mode uses t
 - **text** #1F3036 · **text-strong** #04141A · **text-muted** #53646A
 - **error** #AE3519
 
-Two things stay dark in both modes on purpose: the portal's void (it always opens onto the night) and the logo slab (the logo art is white). In Light mode the hollow hero word is stroked in Secondary, because dark ink would vanish where it crosses the void.
+The logo slab stays dark in both modes on purpose, because the logo art is white. The social icons are white files; in Light mode they are inverted to ink.
 
 In code the tokens live in `theme.css` as `--color-*` custom properties (Dark in `:root`, Light in a `prefers-color-scheme` block), with the site's older variable names pointed at them. Figma file: "Hiraya — Mystical Escape Theme" (variables in a `Color` collection with Dark and Light modes).
 
 ## Typography
 
-- **Gloock, display and headline:** the stretched serif. In the hero, the destination city is set in `display` as a **hollow outline** (`color: transparent; -webkit-text-stroke: 1.5px` in Text or Secondary), stretched vertically with `transform: scaleY(1.6)` from the top-left origin. Use it once per screen, decoratively; the real accessible heading is a normal `headline` or a visually hidden `h1`.
+- **Gloock, display and headline:** the stretched serif. The hero `h1` is set in `display` as a **hollow outline** (`color: transparent; -webkit-text-stroke: 1.5px` in Text Strong), stretched vertically with `transform: scaleY(1.45)` from the top-left origin. A transform doesn't change layout, so reserve the extra height with a bottom margin (about 1.2em for two lines, so stretched descenders clear the next line). Keep it at 48px or larger so the 1.5px stroke stays readable, and give browsers without `text-stroke` solid text (`@supports not`). Use it once per screen.
 - **Instrument Sans, title and body:** the readable face the poster never needed. Body text stays to one or two sentences: fare rules and baggage notes.
 - **Jura, label:** uppercase with wide tracking (0.32em). For field labels, step names, button text and section markers: FROM, TO, DEPART, PASSENGERS, CONTINUE.
 - **DM Mono, data-lg and data-md:** everything a traveller compares: flight numbers (LG 0412), times (06:40), airport codes (MNL / TAC), prices, seat numbers (14A), booking references. Use `font-variant-numeric: tabular-nums` so columns line up.
 
 ## Layout
 
-- **Grid:** 12 narrow columns, 24px gutters, 80px outer margin on desktop. On mobile: 4 columns, 20px margins. All content sits on the hard left column edge, and nothing is centred except the hero portal ring.
+- **Grid:** 12 narrow columns, 24px gutters, 80px outer margin on desktop. On mobile: 4 columns, 20px margins. All content sits on the hard left column edge, and nothing is centred except short rows of equal items (e.g. the three "Why Hiraya" photos).
 - **Spacing:** 8px base scale (`xs` 4 to `xxl` 64).
 - **Opposing weights:** each screen pairs a dense mass with an open contour. Results go on columns 1–7 and the trip summary or open space on 9–12; the seat map on 1–6 and seat details with the price on 8–12. Never mirror.
 
 Key screens:
 
-1. **Search (hero):** dusk gradient band with a portal ring (an SVG radial of thin teal lines with a magenta rim) placed off-centre on the right. The destination is the hollow display word, bleeding across the bottom of the ring. The search form runs along one hard-left row: FROM / TO / DATES / PASSENGERS fields, then the single magenta "Search flights" button.
+1. **Search (hero):** dusk gradient band with the hollow, stretched headline on the hard left edge and open sky on the right. The search form runs along one hard-left row: FROM / TO / DATES / PASSENGERS fields, then the single magenta "Search flights" button.
 2. **Results:** a stack of `flight-card`s, each showing time to time in `data-lg`, airport codes, duration, stops, and the fare on the right. The `route-line` is a thin teal line between the codes, with tick marks for stops. The selected card gets `surface-raised`, a 2px teal left edge and Primary Signal times.
 3. **Seat map:** a fuselage outline in concrete hairlines. Seats are `seat-available` (concrete), `seat-selected` (teal fill, ink number) or `seat-taken` (background with a Concrete Light outline and diagonal line). The legend is text, never colour alone.
 4. **Passenger details:** single-column fields on the left half and a trip summary on the right. Errors appear under the field with an icon and ember text.
@@ -272,13 +272,13 @@ There are no drop shadows. Depth is **light, not lift**:
 
 - Layers separate by tone: background, then surface, then surface-raised.
 - Emphasis is **glow**: the primary button and the selected seat get a soft outer bloom (`box-shadow: 0 0 24px` at 35% of their own colour), and a teal 2px focus ring gets a 12px bloom. Use at most two glowing elements in a viewport.
-- The hero may layer a slow radial glow behind the portal. Anywhere else, glow is static.
+- Glow is static everywhere.
 
 ## Shapes
 
 - Hard edges by default (`rounded.none`): poured concrete planes, sharp cards and buttons.
 - `rounded.sm` (2px) only for seats, so the seat map reads as physical objects.
-- `rounded.full` only for the portal ring and progress dots.
+- `rounded.full` only for round photos and progress dots.
 - Dividers are 1px hairlines in Concrete. Tie-hole dots (4px circles in Concrete at panel corners) can decorate the boarding pass. Nothing else is decorative.
 
 ## Components
@@ -294,7 +294,7 @@ There are no drop shadows. Depth is **light, not lift**:
 - **`section-title`, `card-title`, `caption`:** Gloock headline for section heads, Instrument Sans title inside cards, muted body-sm for help text.
 - **`boarding-pass` / `booking-ref`:** a concrete slab with the reference in Primary Signal, split by the teal slit.
 - **`alert-error`:** a surface-raised bar with ember text and an icon. Used for payment declines and sold-out fares.
-- **`hero-search` / `hero-search-band`:** the dusk gradient (Dusk Indigo to Dusk Violet) with the hollow display word and the portal ring.
+- **`hero-search` / `hero-search-band`:** the dusk gradient (Dusk Indigo to Dusk Violet) with the hollow, stretched headline.
 
 ## Do's and Don'ts
 
@@ -303,13 +303,12 @@ There are no drop shadows. Depth is **light, not lift**:
 - Set every time, price, code and seat number in DM Mono with tabular figures.
 - Align to the hard left column edge and balance with an open area on the opposite side.
 - Pair every state (error, taken, selected) with text or an icon, never colour alone.
-- Respect `prefers-reduced-motion`: the portal glow then stays static.
 - Follow `prefers-color-scheme` for Light and Dark; never hard-code a hex in page CSS, use the `--color-*` tokens.
 
 **Don't**
 - Don't put white text on magenta (3.2:1). Use ink.
 - Don't use magenta for errors or for decoration.
-- Don't use the hollow display word for real information or more than once per screen.
+- Don't use the hollow headline more than once per screen, or below 48px.
 - Don't add shadows, gradients outside the hero, or rounded cards.
 - Don't centre forms or mirror layouts.
 - Don't let any element touch the viewport edge. Margins are fixed.

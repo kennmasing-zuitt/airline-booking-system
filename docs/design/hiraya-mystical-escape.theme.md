@@ -1,6 +1,6 @@
 # Hiraya Mystical Escape
 
-A dark, calm concrete theme pierced by one portal of neon magenta and teal light, with a daylight version for bright contexts.
+A dark, calm concrete theme pierced by neon magenta and teal light, with a daylight version for bright contexts.
 
 This is the theme-factory summary. `DESIGN.md` in the repo root is the source of truth for the site; if the two disagree, DESIGN.md wins.
 
@@ -13,7 +13,7 @@ This is the theme-factory summary. `DESIGN.md` in the repo root is the source of
 
 ## Typography
 
-- **Headers**: Gloock (display word as a hollow outline, stretched tall)
+- **Headers**: Gloock (hero headline as a hollow outline, stretched tall)
 - **Body Text**: Instrument Sans
 
 ## Best Used For

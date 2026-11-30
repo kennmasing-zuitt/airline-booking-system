@@ -28,10 +28,8 @@
     --color-text-muted: #8aa7b0;
     --color-error: #ff7a5c;
 
-    /* not DESIGN.md tokens: these stay dark in both modes (the logo art is white;
-       the portal always opens onto the night) */
+    /* not a DESIGN.md token: the logo slab stays dark in both modes (the logo art is white) */
     --logo-slab: #122a34;
-    --portal-void: #04141a;
     /* veil over photos so text on them keeps AA contrast */
     --photo-veil: linear-gradient(180deg, rgba(4, 20, 26, 0.55) 0%, rgba(4, 20, 26, 0.88) 100%);
     --glow: 55%;
@@ -216,7 +214,7 @@ hr {
 }
 
 /* secondary: everything that is not the main action */
-.btn.btn-secondary-portal,
+.btn.btn-secondary-outline,
 #view-flights-btn,
 .newsletter .btn.flight-search-submit-btn {
     display: inline-flex;
@@ -236,7 +234,7 @@ hr {
     box-shadow: none;
 }
 
-.btn.btn-secondary-portal:hover,
+.btn.btn-secondary-outline:hover,
 #view-flights-btn:hover,
 .newsletter .btn.flight-search-submit-btn:hover {
     border: 1px solid var(--color-secondary);
@@ -338,6 +336,39 @@ select.form-control {
 }
 
 /* ---------- footer ---------- */
+#footer-logo-wrapper {
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+}
+
+#footer-logo-wrapper .footer-logo-symbol {
+    height: 56px;
+    width: auto;
+}
+
+#footer-logo-wrapper .footer-logo-text {
+    height: 28px;
+    width: auto;
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+}
+
+.socials a:hover .social-icon {
+    opacity: 1;
+}
+
+@media (prefers-color-scheme: light) {
+    /* the icon files are white; turn them ink-dark on the light footer */
+    .social-icon {
+        filter: invert(1);
+    }
+}
+
 #footer-main,
 #footer-subpage {
     background-color: var(--color-surface);
