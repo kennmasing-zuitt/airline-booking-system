@@ -9,14 +9,18 @@
             integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
             crossorigin="anonymous"
         />
+        <meta name="color-scheme" content="dark light" />
         <link rel="stylesheet" href="./index.css" />
+        <link rel="stylesheet" href="./theme.css" />
+        <link rel="stylesheet" href="./subpage.css" />
+        <link rel="stylesheet" href="./confirmation.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Gloock&family=Instrument+Sans:wght@400;600&family=Jura:wght@500;600&display=swap"
             rel="stylesheet"
         />
-        <title>Hiraya</title>
+        <title>Thank you | Hiraya</title>
         <link rel="icon" href="./images/favicon.svg" type="image/svg+xml" />
         <link rel="icon" href="./images/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="./images/apple-touch-icon.png" />
@@ -67,8 +71,7 @@
                         >
                             <li class="nav-item mt-3 mt-md-0">
                                 <a
-                                    class="nav-link active px-2 custom-hover-navlink"
-                                    aria-current="page"
+                                    class="nav-link px-2 custom-hover-navlink"
                                     href="./index.html"
                                     >Home</a
                                 >
@@ -103,7 +106,7 @@
         <main>
             <section
                 id="common-landing"
-                class="container-fluid m-0 p-0 d-flex flex-column"
+                class="container-fluid m-0 p-0 d-flex flex-column display-header"
             >
                 <div id="common-landing-heading-wrapper">
                     <div
@@ -116,64 +119,67 @@
                         id="common-landing-subheading-wrapper"
                         class="col-10 offset-1 col-md-8 offset-md-2"
                     >
-                        <h3>We received your details.</h3>
-                    </div>
-                    <div
-                        id="common-landing-overview-wrapper"
-                        class="col-10 offset-1 col-md-8 offset-md-2 pt-3"
-                    >
-                        <p>
-                            This is a demo site, so no booking, message or
-                            subscription was actually sent.
-                        </p>
-                    </div>
-                    <div class="col-10 offset-1 col-md-8 offset-md-2 pt-4 pb-5">
-                        <a
-                            href="./index.html"
-                            class="btn px-4 flight-search-submit-btn"
-                        >
-                            Back to Home
-                        </a>
+                        <p>We received your details.</p>
                     </div>
                 </div>
             </section>
+            <section id="confirmation-content" class="container-fluid m-0 px-0 page-content">
+                <div class="col-10 offset-1 col-md-8 offset-md-2 details-frame">
+                    <article class="boarding-pass" aria-labelledby="pass-status">
+                        <div class="boarding-pass-stub">
+                            <p class="boarding-pass-label">Status</p>
+                            <p id="pass-status" class="boarding-pass-status">Received</p>
+                            <span class="tie-holes" aria-hidden="true"
+                                ><span></span><span></span><span></span
+                            ></span>
+                        </div>
+                        <div
+                            id="common-landing-overview-wrapper"
+                            class="boarding-pass-body"
+                        >
+                            <p>
+                                This is a demo site, so no booking, message or
+                                subscription was actually sent.
+                            </p>
+                            <a
+                                href="./index.html"
+                                class="btn flight-search-submit-btn boarding-pass-action"
+                            >
+                                Back to home
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
         </main>
-        <footer id="footer-subpage" class="container-fluid m-0 p-0">
+        <footer id="footer-subpage" class="container-fluid m-0 px-0">
             <div
                 id="last-footer-subpage"
                 class="col-10 offset-1 col-md-8 offset-md-2"
             >
-                <div
-                    class="d-flex flex-column flex-md-row align-items-md-start"
-                >
-                    <div class="col-12 col-md-8 pt-3">
-                        <ul
-                            class="list-unstyled d-flex flex-column flex-md-row flex-wrap mb-3"
-                        >
-                            <li class="footer-link me-md-3">
-                                <a href="./contact.html">Contact us</a>
-                            </li>
-                            <li class="footer-link mx-md-3">Privacy Policy</li>
-                            <li class="footer-link mx-md-3">Terms and Conditions</li>
-                        </ul>
-
-                        <p
-                            id="copyright"
-                            class="my-4 my-md-0 text-center text-md-start"
-                        >
-                            © 2026 The Hiraya Group. All Rights Reserved.
-                        </p>
-                    </div>
-
-                    <div class="d-none d-md-flex col-md-4 justify-content-end">
-                        <div id="footer-logo-other-wrapper">
-                            <img
-                                src="./images/hirayaLogo.png"
-                                class="img-fluid h-50 w-auto mx-3 mt-3"
-                                alt="Hiraya logo"
-                            />
-                        </div>
-                    </div>
+                <div class="footer-subpage-text">
+                    <ul class="list-unstyled footer-subpage-links">
+                        <li class="footer-link">
+                            <a href="./contact.html">Contact us</a>
+                        </li>
+                        <li class="footer-link">Privacy Policy</li>
+                        <li class="footer-link">Terms and Conditions</li>
+                    </ul>
+                    <p id="copyright">
+                        © 2026 The Hiraya Group. All Rights Reserved.
+                    </p>
+                </div>
+                <div id="footer-logo-other-wrapper" class="d-none d-md-flex">
+                    <img
+                        src="./images/hirayaLogoSymbol.png"
+                        alt=""
+                        class="footer-logo-symbol"
+                    />
+                    <img
+                        src="./images/hirayaLogoText.png"
+                        alt="Hiraya logo"
+                        class="footer-logo-text"
+                    />
                 </div>
             </div>
         </footer>

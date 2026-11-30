@@ -1,59 +1,75 @@
+/*
+ * Hiraya About page (about.html) in the "Mystical Escape" theme.
+ * Load after theme.css and subpage.css (display header, content frame, prose,
+ * info cards). Tokens come from theme.css; DESIGN.md has the rules.
+ * No magenta on this page: it has no primary action.
+ */
 
+/* ---------- header: "Enter the World / of Hiraya" ---------- */
+/* display header (subpage.css). Two lines from 768px ("Enter the World"
+   measures 7.53em); three on phones ("Enter the / World of / Hiraya") */
+.display-header #common-landing-mainheading-wrapper > h1 {
+    --headline-measure: 8em;
+    --headline-fit: 7.65;
+    /* the last line has a descender ("Hiraya"): the gap is measured below it */
+    --headline-drop: 0.99em;
+}
 
-#about-content {
-    background: linear-gradient(
-        100deg,
-        var(--bg-dark) 0%,
-        var(--bg-mid) 55%,
-        #223e84 100%
-    );
-    min-height: 100vh;
+@media screen and (width < 768px) {
+    .display-header #common-landing-mainheading-wrapper > h1 {
+        --headline-measure: 5em;
+        --headline-fit: 4.6;
+        --headline-drop: 1.44em;
+    }
+}
+
+/* ---------- Our story: photo | 48px | text; photo on top on phones ---------- */
+.about-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+}
+
+.about-story-photo {
+    display: block;
+    width: 100%;
     height: auto;
-    overflow-y: visible;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
 }
 
-#about-content p {
-    color: var(--text-muted) !important;
-    font-family: var(--font-inter);
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 130%;
+/* "Some journeys are meant to be discovered.": the serif headline style */
+.page-prose > .about-closing {
+    color: var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
 }
 
-#about-content .about-cta {
-    color: var(--text-muted) !important;
-    font-family: var(--font-inter);
-    font-size: 16px;
-    font-style: Italic !important;
-    font-weight: 200;
+/* ---------- Mission and Vision: side by side from 800px ---------- */
+.about-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-xl);
 }
 
-#about-content h4 {
-    color: var(--card-title);
-    font-family: var(--font-inter);
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 100%;
+/* ---------- Our core values: title, then the three Value cards ---------- */
+.about-values {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
 }
 
-#about-content .card-link {
-    color: var(--text-muted) !important;
-    font-family: var(--font-inter);
-    font-size: 12px;
-    font-weight: 300;
-    line-height: 100%;
-}
+@container details-frame (width >= 800px) {
+    .about-story {
+        grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+        align-items: start;
+        gap: 48px;
+    }
 
-#about-content hr {
-    color: var(--text-muted);
-}
-
-#about-cards {
-    padding-bottom: calc(3vw + 2vh);
-}
-
-@media (orientation: portrait) {
-    #about-cards {
-        padding-bottom: calc(2vw + 3vh);
+    .about-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 48px;
     }
 }

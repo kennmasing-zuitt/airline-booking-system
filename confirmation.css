@@ -1,0 +1,132 @@
+/*
+ * Hiraya Confirmation page (confirmation.html) in the "Mystical Escape" theme:
+ * the boarding pass. Load after theme.css and subpage.css (display header,
+ * content frame). Tokens come from theme.css; DESIGN.md has the rules
+ * (boarding-pass: a Concrete slab split by the teal slit).
+ * "Back to home" is the page's one magenta action.
+ */
+
+/* ---------- header: "Thank You" ---------- */
+/* display header (subpage.css) at the display size: 96px at 390, 144px (9rem,
+   DESIGN.md display) at 1440. One line from 768px ("Thank You" measures
+   5.16em); two on phones ("Thank / You") */
+.display-header #common-landing-mainheading-wrapper > h1 {
+    --headline-size: clamp(6rem, 4.886rem + 4.571vw, 9rem);
+    --headline-measure: none;
+    --headline-fit: 5.3;
+    --headline-drop: 0.3375em;
+    /* at 144px the ascenders of "Thank" sit 3px lower than at 96px: lift
+       them back to 40px under the slab (Figma) */
+    margin-top: -0.008em;
+}
+
+@media screen and (width < 768px) {
+    .display-header #common-landing-mainheading-wrapper > h1 {
+        margin-top: 0.0125em;
+        --headline-measure: 4em;
+        --headline-fit: 3.3;
+        --headline-drop: 0.72em;
+    }
+}
+
+/* ---------- boarding pass: stub | 2px teal slit | body ---------- */
+/* phones: stub on top, the slit across, body below */
+.boarding-pass {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background-color: var(--color-concrete);
+}
+
+.boarding-pass-stub,
+.boarding-pass-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--spacing-xl);
+}
+
+.boarding-pass-stub {
+    gap: var(--spacing-sm);
+}
+
+.boarding-pass-body {
+    gap: var(--spacing-lg);
+    border-top: 2px solid var(--color-secondary);
+}
+
+.boarding-pass p {
+    margin: 0;
+}
+
+.boarding-pass-label {
+    color: var(--color-text-muted);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+/* Text Muted on light Concrete is 4.05:1; Text keeps the label at AA (8.96:1) */
+@media (prefers-color-scheme: light) {
+    .boarding-pass-label {
+        color: var(--color-text);
+    }
+}
+
+/* data-lg */
+.boarding-pass-status {
+    color: var(--color-text-strong);
+    font-family: var(--font-data);
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* tie holes: three 4px Concrete Light dots, 28px apart, 24px under the status */
+.tie-holes {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--spacing-lg);
+    height: 28px;
+}
+
+.tie-holes > span {
+    width: 4px;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-concrete-light);
+}
+
+.boarding-pass-body > p {
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+/* phones: full width; from 800px a 200px button on the left */
+.boarding-pass-body .boarding-pass-action {
+    width: 100%;
+}
+
+@container details-frame (width >= 800px) {
+    .boarding-pass {
+        grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    .boarding-pass-body {
+        border-top: 0;
+        border-left: 2px solid var(--color-secondary);
+    }
+
+    .boarding-pass-body .boarding-pass-action {
+        align-self: flex-start;
+        width: auto;
+        min-width: 200px;
+        /* DESIGN.md button-primary padding (16px 32px): 200px wide, as in Figma */
+        padding-inline: 32px;
+    }
+}

@@ -1,27 +1,111 @@
-#contact-content {
-    background: linear-gradient(
-        100deg,
-        var(--bg-dark) 0%,
-        var(--bg-mid) 55%,
-        #223e84 100%
-    ) !important;
-    min-height: 100vh;
-    height: auto;
-    overflow-y: visible;
+/*
+ * Hiraya Contact page (contact.html) in the "Mystical Escape" theme.
+ * Load after theme.css and subpage.css (display header, content frame, prose,
+ * info cards, fields, details layout). Tokens come from theme.css; DESIGN.md
+ * has the rules. "Send message" is the page's one magenta action.
+ */
+
+/* ---------- header: "Send a Whisper / Across the Horizon" ---------- */
+/* display header (subpage.css). Two lines from 768px ("Across the Horizon"
+   measures 9.16em, the longest line on the site); four on phones
+   ("Send a / Whisper / Across the / Horizon") */
+.display-header #common-landing-mainheading-wrapper > h1 {
+    --headline-measure: 9.5em;
+    --headline-fit: 9.3;
+    --headline-drop: 0.7em;
 }
 
-#contact-content h4 {
-    color: var(--card-title);
-    font-family: var(--font-inter);
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 100%;
+@media screen and (width < 768px) {
+    .display-header #common-landing-mainheading-wrapper > h1 {
+        --headline-measure: 5.5em;
+        --headline-fit: 5.1;
+        --headline-drop: 1.485em;
+    }
 }
 
-#contact-content h5 {
-    color: var(--card-title);
-    font-family: var(--font-inter);
-    font-size: 16px;
-    font-weight: 300;
-    line-height: 100%;
+/* ---------- Message us | 48px | Visit us (details layout) ---------- */
+.contact-message,
+.contact-visit {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    min-width: 0;
+}
+
+.contact-message > h2,
+.contact-visit > h2 {
+    margin: 0;
+}
+
+.contact-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    min-width: 0;
+}
+
+/* the one magenta action: full width, 16px more air above it */
+.contact-fields .contact-submit {
+    width: 100%;
+    margin-top: var(--spacing-md);
+}
+
+/* the existing Google Maps iframe: 1px Concrete border, square corners */
+.contact-map {
+    display: block;
+    width: 100%;
+    height: 312px;
+    border: 1px solid var(--color-concrete);
+    border-radius: var(--radius-none);
+}
+
+/* ---------- Subscribe | 48px | Connect with us (details layout) ---------- */
+.contact-subscribe {
+    container: subscribe / inline-size;
+}
+
+/* phones: the field, then the full-width button */
+.contact-subscribe-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+}
+
+.contact-subscribe-row .btn {
+    width: 100%;
+}
+
+/* wide enough: field | 16px | 200px button, the button level with the input */
+@container subscribe (width >= 440px) {
+    .contact-subscribe-row {
+        grid-template-columns: minmax(0, 1fr) 200px;
+        align-items: start;
+    }
+
+    .contact-subscribe-row .btn {
+        /* the label row (20px) and its 8px gap sit above the input */
+        margin-top: 28px;
+    }
+}
+
+.page-prose > .contact-privacy {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.contact-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    padding: 0;
+    list-style: none;
+}
+
+.contact-socials a {
+    display: block;
+}
+
+.contact-socials .social-icon {
+    display: block;
 }
