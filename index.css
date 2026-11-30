@@ -203,35 +203,8 @@ header {
 #flight-search-btn-wrapper-3,
 #flight-search-btn-wrapper-4 {
     background-color: var(--bg-panel);
-    border-top: 3px solid var(--cyan);
-    border-bottom: 1px solid var(--cyan);
     height: 7vh;
     transition: box-shadow 0.3s ease;
-}
-
-#flight-search-btn-wrapper-1 {
-    border-left: 3px solid var(--cyan);
-    border-right: 0.5px solid var(--cyan);
-    border-top-left-radius: 10px;
-}
-
-#flight-search-btn-wrapper-2,
-#flight-search-btn-wrapper-3 {
-    border-left: 0.5px solid var(--cyan);
-    border-right: 0.25px solid var(--cyan);
-}
-
-#flight-search-btn-wrapper-4 {
-    border-left: 0.5px solid var(--cyan);
-    border-right: 3px solid var(--cyan);
-    border-top-right-radius: 10px;
-}
-
-@media screen and (width < 768px) {
-    #flight-search-btn-wrapper-1 {
-        border-right: 3px solid var(--cyan);
-        border-top-right-radius: 10px;
-    }
 }
 
 #flight-search-btn-wrapper-1:hover,
@@ -292,11 +265,6 @@ header {
 
 #flight-search-input-wrapper {
     background-color: var(--bg-panel);
-    border-left: 3px solid var(--cyan);
-    border-right: 3px solid var(--cyan);
-    border-bottom: 3px solid var(--cyan);
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
     min-height: calc(7.5vw + 5vh);
 }
 
