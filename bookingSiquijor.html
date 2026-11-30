@@ -9,14 +9,18 @@
             integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
             crossorigin="anonymous"
         />
+        <meta name="color-scheme" content="dark light" />
         <link rel="stylesheet" href="./index.css" />
+        <link rel="stylesheet" href="./theme.css" />
+        <link rel="stylesheet" href="./subpage.css" />
+        <link rel="stylesheet" href="./booking.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Gloock&family=Instrument+Sans:wght@400;600&family=Jura:wght@500;600&display=swap"
             rel="stylesheet"
         />
-        <title>Hiraya</title>
+        <title>Book Siquijor | Hiraya</title>
         <link rel="icon" href="./images/favicon.svg" type="image/svg+xml" />
         <link rel="icon" href="./images/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="./images/apple-touch-icon.png" />
@@ -67,15 +71,15 @@
                         >
                             <li class="nav-item mt-3 mt-md-0">
                                 <a
-                                    class="nav-link active px-2 custom-hover-navlink"
-                                    aria-current="page"
+                                    class="nav-link px-2 custom-hover-navlink"
                                     href="./index.html"
                                     >Home</a
                                 >
                             </li>
                             <li class="nav-item">
                                 <a
-                                    class="nav-link px-2 custom-hover-navlink"
+                                    class="nav-link active px-2 custom-hover-navlink"
+                                    aria-current="page"
                                     href="./flightListings.html"
                                     >Flights</a
                                 >
@@ -103,7 +107,7 @@
         <main>
             <section
                 id="common-landing"
-                class="container-fluid m-0 p-0 d-flex flex-column"
+                class="container-fluid m-0 p-0 d-flex flex-column booking-header"
             >
                 <div id="common-landing-heading-wrapper">
                     <div
@@ -116,238 +120,227 @@
                         id="common-landing-subheading-wrapper"
                         class="col-10 offset-1 col-md-8 offset-md-2"
                     >
-                        <h3>Start your Hiraya journey.</h3>
+                        <p>Start your Hiraya journey.</p>
                     </div>
                 </div>
             </section>
-            <section id="booking-content">
-                <div class="d-flex flex-column flex-md-row">
-                    <div
-                        id="booking-form-wrapper"
-                        class="col-10 offset-1 col-md-5 offset-md-2 me-3 mt-3 mb-5 mt-md-5 mb-md-5 order-2 order-md-1"         
-                    >
-                        <div id="booking-form" class="col-12 pe-0">
-                            <form class="p-3" action="./confirmation.html">
-                                <h4 class="py-1">Passenger Information</h4>
-                                <hr class="text-light" />
-                                <div class="d-flex flex-column flex-md-row">
-                                    <div
-                                        class="form-group col-12 col-md-6 pb-2 pe-md-1"
+            <section id="booking-content" class="container-fluid m-0 px-0">
+                <div class="col-10 offset-1 col-md-8 offset-md-2 details-frame">
+                    <div class="details-layout">
+                        <div id="booking-form-wrapper">
+                            <ol class="step-indicator" aria-label="Booking steps">
+                                <li class="step-done">
+                                    <span class="step-number">01</span>
+                                    <span class="step-name">Flight</span>
+                                    <span class="visually-hidden">(done)</span>
+                                </li>
+                                <li aria-current="step">
+                                    <span class="step-number">02</span>
+                                    <span class="step-name">Details</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">03</span>
+                                    <span class="step-name">Confirmed</span>
+                                </li>
+                            </ol>
+                            <form id="booking-form" action="./confirmation.html">
+                                <h2 class="details-title">Passenger information</h2>
+                                <div class="field">
+                                    <label class="field-label" for="lastName"
+                                        >Last name</label
                                     >
-                                        <label class="text-light" for="lastName"
-                                            >Last Name</label
-                                        >
-                                        <input
-                                            class="form-control"
-                                            type="text"
-                                            id="lastName"
-                                            name="lastName"
-                                            required
-                                            placeholder="Dela Cruz"
-                                        />
-                                    </div>
-                                    <div
-                                        class="form-group col-12 col-md-6 pb-2 ps-md-1"
-                                    >
-                                        <label
-                                            class="text-light"
-                                            for="firstName"
-                                            >First Name</label
-                                        >
-                                        <input
-                                            class="form-control"
-                                            type="text"
-                                            id="firstName"
-                                            name="firstName"
-                                            required
-                                            placeholder="Juan"
-                                        />
-                                    </div>
+                                    <input
+                                        class="form-control"
+                                        type="text"
+                                        id="lastName"
+                                        name="lastName"
+                                        required
+                                        placeholder="Dela Cruz"
+                                    />
+                                    <p class="field-error">
+                                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="M8 4.5V9M8 11v.5" stroke-linecap="round" /></svg>
+                                        Enter your last name.
+                                    </p>
                                 </div>
-                                <div class="d-flex flex-column flex-md-row">
-                                    <div
-                                        class="form-group col-12 col-md-6 py-2 pe-md-1"
+                                <div class="field">
+                                    <label class="field-label" for="firstName"
+                                        >First name</label
                                     >
-                                        <label
-                                            class="text-light"
-                                            for="middleName"
-                                            >Middle Name</label
-                                        >
-                                        <input
-                                            class="form-control"
-                                            type="text"
-                                            id="middleName"
-                                            name="middleName"
-                                            placeholder="D"
-                                        />
-                                    </div>
-                                    <div
-                                        class="form-group col-md-6 py-2 ps-md-2"
-                                    >
-                                        <label
-                                            class="text-light"
-                                            for="birthDate"
-                                            >Date of Birth</label
-                                        >
-                                        <input
-                                            class="form-control"
-                                            type="date"
-                                            id="birthDate"
-                                            name="birthDate"
-                                            required
-                                        />
-                                    </div>
+                                    <input
+                                        class="form-control"
+                                        type="text"
+                                        id="firstName"
+                                        name="firstName"
+                                        required
+                                        placeholder="Juan"
+                                    />
+                                    <p class="field-error">
+                                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="M8 4.5V9M8 11v.5" stroke-linecap="round" /></svg>
+                                        Enter your first name.
+                                    </p>
                                 </div>
-                                <div class="d-flex flex-column flex-md-row">
-                                    <div
-                                        class="form-group col-md-6 py-2 pe-md-1"
+                                <div class="field">
+                                    <label class="field-label" for="middleName"
+                                        ><span>Middle name</span>
+                                        <span class="field-optional">Optional</span></label
                                     >
-                                        <label class="text-light" for="email"
-                                            >Email Address</label
-                                        >
-                                        <input
-                                            class="form-control"
-                                            type="email"
-                                            id="email"
-                                            name="email"
-                                            required
-                                            placeholder="name@example.com"
-                                        />
-                                    </div>
-                                    <div
-                                        class="form-group col-md-6 py-2 ps-md-2"
-                                    >
-                                        <label
-                                            class="text-light"
-                                            for="contactNo"
-                                            >Contact Number</label
-                                        >
-                                        <input
-                                            class="form-control"
-                                            type="tel"
-                                            id="contactNo"
-                                            name="contactNo"
-                                            required
-                                            placeholder="+63 900 000 000"
-                                        />
-                                    </div>
+                                    <input
+                                        class="form-control"
+                                        type="text"
+                                        id="middleName"
+                                        name="middleName"
+                                        placeholder="D"
+                                    />
                                 </div>
-                                <div class="form-group py-2">
-                                    <label class="text-light" for="message"
-                                        >Special Request</label
+                                <div class="field">
+                                    <label class="field-label" for="birthDate"
+                                        >Date of birth</label
+                                    >
+                                    <input
+                                        class="form-control"
+                                        type="date"
+                                        id="birthDate"
+                                        name="birthDate"
+                                        required
+                                    />
+                                    <p class="field-error">
+                                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="M8 4.5V9M8 11v.5" stroke-linecap="round" /></svg>
+                                        Enter your date of birth.
+                                    </p>
+                                </div>
+                                <div class="field">
+                                    <label class="field-label" for="email"
+                                        >Email address</label
+                                    >
+                                    <input
+                                        class="form-control"
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        required
+                                        placeholder="name@example.com"
+                                    />
+                                    <p class="field-error">
+                                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="M8 4.5V9M8 11v.5" stroke-linecap="round" /></svg>
+                                        Enter a valid email address, e.g. name@example.com
+                                    </p>
+                                </div>
+                                <div class="field">
+                                    <label class="field-label" for="contactNo"
+                                        >Contact number</label
+                                    >
+                                    <input
+                                        class="form-control"
+                                        type="tel"
+                                        id="contactNo"
+                                        name="contactNo"
+                                        required
+                                        placeholder="+63 900 000 000"
+                                    />
+                                    <p class="field-error">
+                                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="M8 4.5V9M8 11v.5" stroke-linecap="round" /></svg>
+                                        Enter a contact number, e.g. +63 900 000 000
+                                    </p>
+                                </div>
+                                <div class="field">
+                                    <label class="field-label" for="message"
+                                        ><span>Special request</span>
+                                        <span class="field-optional">Optional</span></label
                                     >
                                     <textarea
                                         id="message"
                                         name="message"
                                         class="form-control"
                                         rows="5"
+                                        placeholder="Anything we should prepare for you?"
                                     ></textarea>
                                 </div>
-                                <div class="pt-2">
-                                    <button
-                                        type="submit"
-                                        class="btn w-100 flight-search-submit-btn"
-                                    >
-                                        Send
-                                    </button>
-                                </div>
+                                <button
+                                    type="submit"
+                                    class="btn flight-search-submit-btn booking-submit"
+                                >
+                                    Confirm booking
+                                </button>
                             </form>
                         </div>
-                    </div>
 
-                    <div
-                        id="booking-summary"
-                        class="col-10 offset-1 col-md-3 offset-md-0 ms-md-3 mt-5 mb-3 mt-md-5 mb-md-5 order-1 order-md-2"
-                    >
-                        <div
-                            id="booking-card"
-                            class="card border-0 bg-transparent rounded-5"
-                        >
-                            <div class="card-header px-3">
-                                <h4 class="pt-3">Booking Summary</h4>
-                                <hr class="text-light" />
-                            </div>
-                            <div class="card-body">
-                                <div>
-                                    <div class="pb-3">
-                                        <img
-                                            src="./images/siquijor-details.webp"
-                                            alt="Siquijor scenery"
-                                            class="img-fluid"
-                                        />
+                        <div id="booking-summary">
+                            <aside
+                                id="booking-card"
+                                class="booking-summary booking-summary-booking"
+                                aria-labelledby="booking-summary-title"
+                            >
+                                <h2 id="booking-summary-title" class="booking-summary-title">
+                                    Booking summary
+                                </h2>
+                                <img
+                                    src="./images/siquijor-details.webp"
+                                    alt="Siquijor scenery"
+                                    class="booking-summary-photo"
+                                />
+                                <dl class="booking-summary-rows">
+                                    <div>
+                                        <dt>Flight</dt>
+                                        <dd>Siquijor</dd>
                                     </div>
-                                    <div class="pb-2">
-                                        <span class="card-link">Flight</span>
-                                        <h4 class="card-title">Siquijor</h4>
+                                    <div>
+                                        <dt>Route</dt>
+                                        <dd class="data-caps">Manila — Siquijor</dd>
                                     </div>
-                                    <div class="py-2">
-                                        <span class="card-link">Route</span>
-                                        <h4 class="card-title">
-                                            Manila - Siquijor
-                                        </h4>
+                                    <div>
+                                        <dt>Departure date</dt>
+                                        <dd>
+                                            <time datetime="2026-09-30">30 SEP 2026</time>
+                                        </dd>
                                     </div>
-                                    <div class="py-2">
-                                        <span class="card-link"
-                                            >Departure Date</span
-                                        >
-                                        <h4 class="card-title">
-                                            September 30, 2026
-                                        </h4>
+                                    <div>
+                                        <dt>Duration</dt>
+                                        <dd><time datetime="PT1H20M">1H 20M</time></dd>
                                     </div>
-                                    <div class="py-2">
-                                        <span class="card-link">Duration</span>
-                                        <h4 class="card-title">1h 20m</h4>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card-footer px-3">
-                                <hr class="text-light" />
-                                <h4 class="pt-3">&#8369;2500</h4>
-                                <p class="pb-3">Starting fare per passenger</p>
-                            </div>
+                                </dl>
+                                <p class="booking-summary-fare">
+                                    <span class="fare-price"
+                                        ><span class="fare-currency">PHP</span>
+                                        <span class="fare-amount">2,500</span></span
+                                    >
+                                    <span class="booking-summary-class"
+                                        >Starting fare per passenger</span
+                                    >
+                                </p>
+                            </aside>
                         </div>
                     </div>
                 </div>
             </section>
         </main>
-        <footer id="footer-subpage" class="container-fluid m-0 p-0">
+        <footer id="footer-subpage" class="container-fluid m-0 px-0">
             <div
                 id="last-footer-subpage"
                 class="col-10 offset-1 col-md-8 offset-md-2"
             >
-                <div
-                    class="d-flex flex-column flex-md-row align-items-md-start"
-                >
-                    <div class="col-12 col-md-8 pt-3">
-                        <ul
-                            class="list-unstyled d-flex flex-column flex-md-row flex-wrap mb-3"
-                        >
-                            <li class="footer-link me-md-3">
-                                <a href="./contact.html">Contact us</a>
-                            </li>
-                            <li class="footer-link mx-md-3">Privacy Policy</li>
-                            <li class="footer-link mx-md-3">
-                                Terms and Conditions
-                            </li>
-                        </ul>
-
-                        <p
-                            id="copyright"
-                            class="my-4 my-md-0 text-center text-md-start"
-                        >
-                            © 2026 The Hiraya Group. All Rights Reserved.
-                        </p>
-                    </div>
-
-                    <div class="d-none d-md-flex col-md-4 justify-content-end">
-                        <div id="footer-logo-other-wrapper">
-                            <img
-                                src="./images/hirayaLogo.png"
-                                class="img-fluid h-50 w-auto mx-3 mt-3"
-                                alt="Hiraya logo"
-                            />
-                        </div>
-                    </div>
+                <div class="footer-subpage-text">
+                    <ul class="list-unstyled footer-subpage-links">
+                        <li class="footer-link">
+                            <a href="./contact.html">Contact us</a>
+                        </li>
+                        <li class="footer-link">Privacy Policy</li>
+                        <li class="footer-link">Terms and Conditions</li>
+                    </ul>
+                    <p id="copyright">
+                        © 2026 The Hiraya Group. All Rights Reserved.
+                    </p>
+                </div>
+                <div id="footer-logo-other-wrapper" class="d-none d-md-flex">
+                    <img
+                        src="./images/hirayaLogoSymbol.png"
+                        alt=""
+                        class="footer-logo-symbol"
+                    />
+                    <img
+                        src="./images/hirayaLogoText.png"
+                        alt="Hiraya logo"
+                        class="footer-logo-text"
+                    />
                 </div>
             </div>
         </footer>

@@ -2,6 +2,8 @@
  * Hiraya destination pages (samar, antique, batanes, benguet, quezon,
  * siquijor .html) in the "Mystical Escape" theme. One template, six pages.
  * Load after theme.css and subpage.css. Tokens come from theme.css; see DESIGN.md.
+ * The subheading title, the details layout, the section title and the booking
+ * summary are shared with the booking pages and live in subpage.css.
  */
 
 /* ---------- header: the destination name, larger than on Flight listings ---------- */
@@ -27,13 +29,6 @@
     white-space: nowrap;
 }
 
-.destination-header #common-landing-subheading-wrapper > p {
-    max-width: none;
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.55;
-}
-
 .destination-header #common-landing-overview-wrapper > p {
     max-width: 640px;
     margin: var(--spacing-md) 0 0;
@@ -44,31 +39,11 @@
     line-height: 1.55;
 }
 
-/* tablets and up: the subheading is a title (Instrument Sans 20 semibold) */
-@media screen and (width >= 768px) {
-    .destination-header #common-landing-subheading-wrapper > p {
-        font-size: 1.25rem;
-        font-weight: 600;
-        line-height: 1.3;
-    }
-}
-
-/* ---------- content: details | 48px | booking summary ---------- */
+/* ---------- content: details | 48px | booking summary (subpage.css) ---------- */
 #details-content {
     min-height: 0;
     padding: var(--spacing-xxl) 0 96px;
     background: var(--color-background);
-}
-
-/* the layout follows this column's width, not the screen's */
-.details-frame {
-    container: details-frame / inline-size;
-}
-
-.details-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-xl);
 }
 
 .details-main {
@@ -84,17 +59,6 @@
     flex-direction: column;
     gap: var(--spacing-md);
     min-width: 0;
-}
-
-/* section-title */
-.details-title {
-    margin: 0;
-    color: var(--color-text-strong);
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: 0.01em;
 }
 
 /* ---------- Flight information: info cells, 2 columns (3 when there is room) ---------- */
@@ -114,8 +78,7 @@
     border-top: 1px solid var(--color-concrete);
 }
 
-.info-cell dt,
-.booking-summary-rows dt {
+.info-cell dt {
     color: var(--color-text-muted);
     font-family: var(--font-label);
     font-size: 0.75rem;
@@ -126,8 +89,7 @@
 }
 
 /* data-md: white DM Mono with tabular figures */
-.info-cell dd,
-.booking-summary-rows dd {
+.info-cell dd {
     margin: 0;
     color: var(--color-text-strong);
     font-family: var(--font-data);
@@ -136,10 +98,6 @@
     font-variant-numeric: tabular-nums;
     line-height: 1.3;
     letter-spacing: 0.06em;
-}
-
-.data-caps {
-    text-transform: uppercase;
 }
 
 /* ---------- Amenities included: tiles, 1 column (2 when there is room) ---------- */
@@ -192,93 +150,7 @@
     line-height: 1.5;
 }
 
-/* ---------- Booking summary (Destination context): the page's one magenta action ---------- */
-.booking-summary {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
-    min-width: 0;
-    padding: var(--spacing-lg);
-    border: 1px solid var(--color-concrete);
-    background-color: var(--color-surface);
-}
-
-.booking-summary > * {
-    margin: 0;
-}
-
-.booking-summary-title {
-    padding-bottom: var(--spacing-md);
-    border-bottom: 1px solid var(--color-concrete);
-    color: var(--color-text-strong);
-    font-family: var(--font-label);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-}
-
-.booking-summary-fare {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xs);
-    padding-bottom: var(--spacing-md);
-    border-bottom: 1px solid var(--color-concrete);
-}
-
-/* fare-price: white DM Mono; the currency code in a smaller Jura label (DESIGN.md) */
-.fare-price {
-    display: inline-flex;
-    align-items: baseline;
-    gap: var(--spacing-sm);
-    color: var(--color-text-strong);
-    font-family: var(--font-data);
-    font-size: 2rem;
-    font-weight: 400;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-}
-
-.fare-currency {
-    color: var(--color-text-muted);
-    font-family: var(--font-label);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: 0.12em;
-}
-
-.booking-summary-class {
-    color: var(--color-text-muted);
-    font-family: var(--font-body);
-    font-size: 0.875rem;
-    line-height: 1.5;
-}
-
-.booking-summary-photo {
-    display: block;
-    width: 100%;
-    height: 172px;
-    object-fit: cover;
-}
-
-.booking-summary-rows {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
-    margin: 0;
-}
-
-.booking-summary-rows > div {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xs);
-    min-width: 0;
-}
-
+/* ---------- Booking summary, Destination context: the page's one magenta action ---------- */
 .booking-summary .booking-summary-action {
     width: 100%;
     padding-inline: var(--spacing-md);
@@ -296,15 +168,5 @@
 @container details-main (width >= 560px) {
     .info-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-/* columns from 800px (desktop): details on the left, the 312px summary on the
-   right, 48px apart. Narrower columns stack, summary last (Figma mobile). */
-@container details-frame (width >= 800px) {
-    .details-layout {
-        grid-template-columns: minmax(0, 1fr) 312px;
-        align-items: start;
-        column-gap: 48px;
     }
 }

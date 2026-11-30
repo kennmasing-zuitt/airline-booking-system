@@ -1,94 +1,224 @@
+/*
+ * Hiraya booking pages (bookingSamar, bookingAntique, bookingBatanes,
+ * bookingBenguet, bookingQuezon, bookingSiquijor .html) in the "Mystical Escape"
+ * theme. One template, six pages: passenger form | 48px | booking summary.
+ * Load after theme.css and subpage.css (header, details layout, booking summary).
+ * Tokens come from theme.css; DESIGN.md has the rules (field, step-indicator).
+ */
+
+/* ---------- header: "It All Begins / With You" ---------- */
+.booking-header #common-landing-mainheading-wrapper > h1 {
+    /* always the two lines of the mockup: "It All Begins" measures 5.66em */
+    max-width: 6em;
+    /* the slab-to-headline 40px is measured to the letters' tops (Figma); at
+       line-height 0.85 the stretched ascenders start right at the line box */
+    margin-top: 0.0125em;
+    /* 48px at 390 wide, 96px at 1440 wide (Figma), never wider than the column */
+    font-size: min(clamp(3rem, 1.886rem + 4.571vw, 6rem), calc(100cqi / 5.8));
+    /* DESIGN.md display line height: the two lines sit as close as in Figma */
+    line-height: 0.85;
+    /* the stretched second baseline sits 0.72em below the layout box (measured);
+       then the Figma gap to the subheading: 20px on phones, 28px at 1440 */
+    margin-bottom: calc(0.72em + clamp(20px, 17px + 0.762vw, 28px));
+}
+
+.booking-header #common-landing-heading-wrapper {
+    /* Figma: 56px under the subheading on phones, 72px at 1440 */
+    padding-bottom: clamp(56px, 50px + 1.524vw, 72px);
+}
+
+/* ---------- content ---------- */
 #booking-content {
-    background: linear-gradient(
-        100deg,
-        var(--bg-dark) 0%,
-        var(--bg-mid) 55%,
-        #223e84 100%
-    );
-    min-height: 100vh;
-    height: auto;
-    overflow-y: visible;
+    min-height: 0;
+    /* Figma: 64px above; below, 64px on phones and 96px at 1440 */
+    padding: var(--spacing-xxl) 0 clamp(64px, 52.1px + 3.048vw, 96px);
+    background: var(--color-background);
 }
 
-#booking-form {
-    background-color: var(--bg-panel) !important;
-    border: 3px solid var(--cyan);
-    border-radius: 10px;
-}
-
-#booking-form h4 {
-    color: var(--card-title) !important;
-    font-family: var(--font-inter);
-    font-size: 24px;
-    font-weight: 500;
-    line-height: 100%;
-}
-
-#booking-summary .card-link {
-    color: var(--text-muted) !important;
-    font-family: var(--font-inter);
-    font-size: 12px;
-    font-weight: 300;
-    line-height: 100%;
-}
-
-#booking-summary .card-title {
-    color: var(--card-title) !important;
-    font-family: var(--font-inter);
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 100%;
+/* phones and tablets: the summary first, then the form (Figma mobile) */
+#booking-form-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    min-width: 0;
+    order: 2;
 }
 
 #booking-summary {
-    background-color: var(--booking-card-bg) !important;
-    border: 3px solid var(--pink);
-    border-radius: 10px;
-
-    min-height: 50vh;
-    height: auto;
-    overflow-y: visible;
+    min-width: 0;
+    order: 1;
 }
 
-#booking-card {
-    background-color: var(--booking-card-bg) !important;
+/* Booking context: no action in the summary; the fare closes it */
+.booking-summary-booking .booking-summary-fare {
+    padding-top: var(--spacing-md);
+    padding-bottom: 0;
+    border-top: 1px solid var(--color-concrete);
+    border-bottom: 0;
 }
 
-#booking-card .card-header {
-    border-bottom: none !important;
-    color: var(--card-title) !important;
-    padding: 0;
+/* ---------- step indicator: 01 Flight / 02 Details / 03 Confirmed ---------- */
+.step-indicator {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm) var(--spacing-lg);
     margin: 0;
-}
-
-#booking-card .card-footer {
-    border-top: none !important;
     padding: 0;
+    list-style: none;
+}
+
+.step-indicator > li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) 0;
+    border-bottom: 2px solid transparent;
+    color: var(--color-text-muted);
+}
+
+.step-number {
+    font-family: var(--font-data);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+}
+
+.step-name {
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+/* done: teal number, base text */
+.step-indicator > .step-done {
+    color: var(--color-text);
+}
+
+.step-done .step-number {
+    color: var(--color-secondary);
+}
+
+/* active: magenta number and label, 2px underline */
+.step-indicator > [aria-current="step"] {
+    border-bottom-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* ---------- passenger form ---------- */
+#booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    min-width: 0;
+}
+
+/* field / field-label / field-error (DESIGN.md) */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    min-width: 0;
+}
+
+.field-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+    min-height: 20px;
     margin: 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
 }
 
-#booking-card .card-footer h4 {
-    color: var(--text-success) !important;
-    font-family: var(--font-inter);
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 100%;
+.field-optional {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.2; /* keeps the label row at Figma's 20px */
+    letter-spacing: 0;
+    text-transform: none;
 }
 
-#booking-card .card-footer p {
-    color: var(--text-success) !important;
-    font-family: var(--font-inter);
-    font-size: 12px;
-    font-weight: 300;
-    line-height: 100%;
+#booking-form .form-control {
+    padding: var(--spacing-md);
+    line-height: 1.3;
 }
 
-#booking-content {
-    padding-bottom: calc(3vw + 2vh);
+#booking-form textarea.form-control {
+    min-height: 136px;
+    resize: vertical;
 }
 
-@media (orientation: portrait) {
-    #booking-content {
-        padding-bottom: calc(2vw + 3vh);
+/* the empty date shows the browser's own mm/dd/yyyy: muted like a placeholder
+   (theme.css sets the value colour with !important) */
+#booking-form input[type="date"].form-control:invalid {
+    color: var(--color-text-muted) !important;
+}
+
+/* focus: Primary Signal edge with a 2px underline and a soft bloom; the bloom
+   stands in for the ring the rest of the page uses */
+#booking-form .form-control:focus {
+    border: 1px solid var(--color-primary-signal) !important;
+    border-bottom-width: 2px !important;
+    box-shadow: 0 0 12px -4px var(--color-primary-signal) !important;
+}
+
+#booking-form .form-control:focus-visible {
+    outline: none !important;
+}
+
+/* error: only after the visitor has touched the field (or tried to submit) */
+#booking-form .form-control:user-invalid {
+    border: 1px solid var(--color-error) !important;
+    border-bottom-width: 2px !important;
+}
+
+#booking-form .form-control:user-invalid:focus {
+    box-shadow: 0 0 12px -4px var(--color-error) !important;
+}
+
+.field-error {
+    display: none;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    margin: 0;
+    color: var(--color-error);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.field-error svg {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin-top: 2.5px; /* centred on the first 21px line */
+}
+
+.form-control:user-invalid ~ .field-error {
+    display: flex;
+}
+
+/* the one magenta action: full width, 16px more air above it */
+#booking-form .booking-submit {
+    width: 100%;
+    margin-top: var(--spacing-md);
+}
+
+/* ---------- desktop: form on the left, the summary on the right ---------- */
+@container details-frame (width >= 800px) {
+    #booking-form-wrapper,
+    #booking-summary {
+        order: 0;
     }
 }
