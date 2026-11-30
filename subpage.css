@@ -18,21 +18,11 @@
 }
 
 /* ---------- header: dusk band + hollow stretched headline ---------- */
-/* the sky is indigo on top; the lower half steps down to violet in four
-   equal bands (25 / 50 / 75 / 100 %), as in the Figma "Page header" */
+/* the same smooth dusk gradient as the home hero (home.css #landing); the
+   Baybayin wave on top of it lives in alon.css */
 #common-landing {
-    --band-1: color-mix(in srgb, var(--color-dusk-violet) 25%, var(--color-dusk-indigo));
-    --band-2: color-mix(in srgb, var(--color-dusk-violet) 50%, var(--color-dusk-indigo));
-    --band-3: color-mix(in srgb, var(--color-dusk-violet) 75%, var(--color-dusk-indigo));
     min-height: 0;
-    background: linear-gradient(
-        180deg,
-        var(--color-dusk-indigo) 0 50%,
-        var(--band-1) 50% 62.5%,
-        var(--band-2) 62.5% 75%,
-        var(--band-3) 75% 87.5%,
-        var(--color-dusk-violet) 87.5% 100%
-    );
+    background: linear-gradient(180deg, var(--color-dusk-indigo) 0%, var(--color-dusk-indigo) 35%, var(--color-dusk-violet) 100%);
 }
 
 #common-landing-heading-wrapper {
