@@ -189,11 +189,18 @@
     padding: 0 !important;
 }
 
-/* taglines always stay on one line (tighter tracking than other labels so the
-   longest one fits) */
+/* taglines always stay on one line: the text scales with the card's own width
+   (container query units). 19.5 = width of the longest tagline ("The dwelling
+   of the high god") in font-sizes at 0.12em tracking, plus a little room;
+   48px = the card's side padding. Never larger than the 12px label size. */
+#featured-destination-cards > .common-card {
+    container-type: inline-size;
+}
+
 #landing-2 .common-card .card-text {
     white-space: nowrap;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.12em;
+    font-size: min(0.75rem, calc((100cqi - 48px) / 19.5));
 }
 
 /* below 1200px three cards can't hold the longest tagline on one line, so
@@ -208,18 +215,10 @@
     }
 }
 
-/* side by side from 1200px: the row widens to 10 of 12 columns (the heading
-   follows it) and the cards share one row grid (subgrid), so tagline, title
-   and link line up across all three */
+/* side by side from 1200px: the cards share one row grid (subgrid), so
+   tagline, title and link line up across all three */
 @media screen and (width >= 1200px) {
-    #landing-2 > .text-center {
-        padding-left: 8.333%;
-        padding-right: 8.333%;
-    }
-
     #featured-destination-cards {
-        width: 83.333%;
-        margin-left: 8.333% !important;
         display: grid !important;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         column-gap: var(--spacing-lg);
