@@ -50,11 +50,16 @@
     margin-top: var(--spacing-md);
 }
 
-/* the existing Google Maps iframe: 1px Concrete border, square corners */
+/* the existing Google Maps iframe: 1px Concrete border, square corners.
+   A 4px Surface mat sits between the border and the map: without it the
+   border touches the map tiles and can't be seen (Dark), and at fractional
+   column widths the map layer paints over it (820px). */
 .contact-map {
     display: block;
     width: 100%;
     height: 312px;
+    padding: var(--spacing-xs);
+    background-color: var(--color-surface);
     border: 1px solid var(--color-concrete);
     border-radius: var(--radius-none);
 }
