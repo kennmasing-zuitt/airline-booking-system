@@ -1,0 +1,384 @@
+/*
+ * Hiraya home page (index.html) in the "Mystical Escape" theme.
+ * Load after theme.css. Tokens come from theme.css; see DESIGN.md for the rules.
+ */
+
+/* ---------- hero: dusk sky + portal ---------- */
+#landing {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: max(640px, calc(100vh - 10vh));
+    background: linear-gradient(180deg, var(--color-dusk-indigo) 0%, var(--color-dusk-indigo) 35%, var(--color-dusk-violet) 100%);
+}
+
+#main-landing-heading-wrapper {
+    position: relative;
+    z-index: 2;
+    /* clear the logo slab (20vh) that hangs below the navbar (10vh) */
+    padding-top: calc(10vh + var(--spacing-xl));
+}
+
+
+#landing-mainheading-wrapper > h1 {
+    max-width: 11ch;
+    color: var(--color-text-strong) !important;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 2rem + 4vw, 6rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+}
+
+#landing-subheading-wrapper > h3 {
+    max-width: 32ch;
+    margin-top: var(--spacing-md);
+    color: var(--color-text) !important;
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+#landing > .d-flex.flex-row {
+    position: relative;
+    z-index: 2;
+    margin-top: var(--spacing-lg);
+}
+
+/* the portal: off-centre, right; purely decorative */
+.portal {
+    position: absolute;
+    z-index: 0;
+    top: clamp(80px, 12vh, 140px);
+    right: 8.333%;
+    width: clamp(240px, 26vw, 380px);
+    aspect-ratio: 1;
+    border: 6px solid var(--color-primary);
+    border-radius: var(--radius-full);
+    /* the void stays night-dark in both modes: the portal always opens onto the dusk */
+    background: radial-gradient(circle at 45% 70%, rgba(0, 245, 212, 0.16) 0%, transparent 60%), var(--portal-void);
+    box-shadow: 0 0 48px 4px color-mix(in srgb, var(--color-primary) var(--glow), transparent);
+    pointer-events: none;
+    animation: portal-breathe 7s ease-in-out infinite;
+}
+
+/* radial teal lines around the rim */
+.portal::before {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    border-radius: var(--radius-full);
+    background: repeating-conic-gradient(from 0deg, var(--color-secondary) 0deg 0.35deg, transparent 0.35deg 6deg);
+    -webkit-mask: radial-gradient(circle closest-side, transparent 0 68%, #000 68.5%, transparent 100%);
+    mask: radial-gradient(circle closest-side, transparent 0 68%, #000 68.5%, transparent 100%);
+    opacity: 0.7;
+}
+
+/* a thin teal edge just inside the rim */
+.portal::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid color-mix(in srgb, var(--color-secondary) 70%, transparent);
+    border-radius: var(--radius-full);
+}
+
+@keyframes portal-breathe {
+    0%,
+    100% {
+        box-shadow: 0 0 48px 4px color-mix(in srgb, var(--color-primary) var(--glow), transparent);
+    }
+    50% {
+        box-shadow: 0 0 72px 10px color-mix(in srgb, var(--color-primary) var(--glow), transparent);
+    }
+}
+
+/* the destination as a hollow, stretched word; decorative (aria-hidden) */
+.hero-word {
+    position: absolute;
+    z-index: 1;
+    right: 8.333%;
+    bottom: calc(56px + var(--spacing-xxl) + var(--spacing-sm));
+    margin: 0;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 9vw, 9rem);
+    line-height: 0.8;
+    letter-spacing: 0.02em;
+    transform: scaleY(1.6);
+    transform-origin: bottom right;
+    pointer-events: none;
+    user-select: none;
+}
+
+@media (prefers-color-scheme: light) {
+    /* dark ink would vanish where the word crosses the night-dark void */
+    .hero-word {
+        -webkit-text-stroke-color: var(--color-secondary);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portal {
+        animation: none;
+    }
+}
+
+/* ---------- search tabs: a quiet step row ---------- */
+#flight-search-tab {
+    position: relative;
+    z-index: 2;
+}
+
+#flight-search-btn-wrapper-1,
+#flight-search-btn-wrapper-2,
+#flight-search-btn-wrapper-3,
+#flight-search-btn-wrapper-4 {
+    height: 56px;
+    background-color: var(--color-surface);
+    border: 0 !important;
+    border-right: 1px solid var(--color-concrete) !important;
+    border-radius: var(--radius-none) !important;
+    box-shadow: none;
+}
+
+#flight-search-btn-wrapper-1 {
+    box-shadow: inset 0 2px 0 var(--color-secondary);
+}
+
+#flight-search-btn-wrapper-4 {
+    border-right: 0 !important;
+}
+
+#flight-search-btn-wrapper-1:hover,
+#flight-search-btn-wrapper-2:hover,
+#flight-search-btn-wrapper-3:hover,
+#flight-search-btn-wrapper-4:hover {
+    box-shadow: inset 0 2px 0 var(--color-secondary);
+}
+
+.flight-search-btn {
+    color: var(--color-text-strong) !important;
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+.flight-search-btn:disabled {
+    opacity: 1;
+    color: var(--color-text-muted) !important;
+}
+
+:is(
+        #flight-search-btn-wrapper-1,
+        #flight-search-btn-wrapper-2,
+        #flight-search-btn-wrapper-3,
+        #flight-search-btn-wrapper-4
+    ):hover
+    .flight-search-btn:not(:disabled) {
+    color: var(--color-secondary) !important;
+}
+
+/* ---------- search form + featured destinations ---------- */
+#landing-2 {
+    min-height: 0;
+    padding-bottom: var(--spacing-xxl) !important;
+    background: var(--color-background);
+}
+
+#flight-search-input-wrapper {
+    min-height: 0;
+    padding: var(--spacing-lg) var(--spacing-md);
+    background-color: var(--color-surface);
+    border: 0 !important;
+    border-top: 1px solid var(--color-concrete) !important;
+    border-radius: var(--radius-none) !important;
+}
+
+#flight-search-input-wrapper form {
+    gap: var(--spacing-lg);
+    align-items: flex-end;
+}
+
+#flight-search-input-wrapper .form-group,
+#flight-search-input-wrapper form > div {
+    flex: 1 1 0;
+    max-width: none;
+}
+
+#flight-search-input-wrapper .form-label {
+    margin-bottom: var(--spacing-sm);
+}
+
+/* section heads sit on the hard left edge, not centred */
+#landing-2 > .text-center {
+    padding-top: var(--spacing-xxl) !important;
+    padding-bottom: var(--spacing-lg) !important;
+    padding-left: 16.666%;
+    padding-right: 16.666%;
+    text-align: left !important;
+}
+
+#landing-2 h3,
+#landing-4 h3 {
+    color: var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 1.2vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+#featured-destination-cards {
+    gap: var(--spacing-lg);
+}
+
+#featured-destination-cards > .common-card {
+    margin: 0 !important;
+}
+
+#landing-2 .common-card.text-center {
+    text-align: left !important;
+}
+
+#landing-2 .common-card .card-body {
+    padding: var(--spacing-lg);
+}
+
+#landing-2 .common-card .card-text {
+    margin: 0 0 var(--spacing-sm) !important;
+    padding: 0 !important;
+}
+
+#landing-2 .common-card .card-title {
+    margin-bottom: var(--spacing-md);
+}
+
+/* ---------- "Beyond the Horizon": photo under a veil, light slit on the left ---------- */
+#landing-3 {
+    display: flex;
+    align-items: center;
+    min-height: max(520px, 60vh);
+    background: var(--photo-veil), url("./images/heroBanner2.webp") center/cover no-repeat;
+    text-align: left !important;
+}
+
+#landing-3-wrapper {
+    align-items: flex-start !important;
+    padding: var(--spacing-lg) 0 var(--spacing-lg) var(--spacing-xl) !important;
+    border-left: 2px solid var(--color-secondary);
+}
+
+#landing-3 h2 {
+    max-width: 14ch;
+    color: var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.8rem + 2.6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1;
+}
+
+#landing-3 p {
+    max-width: 46ch;
+    margin-top: var(--spacing-md);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+#landing-3-wrapper > .pt-5 {
+    padding-top: var(--spacing-xl) !important;
+}
+
+/* ---------- "Why journey with Hiraya?" ---------- */
+#landing-4 {
+    min-height: 0;
+    padding-bottom: var(--spacing-xxl);
+    background: var(--color-surface);
+}
+
+#landing-4-wrapper {
+    padding-top: var(--spacing-xxl);
+}
+
+#landing-4-wrapper > .text-center {
+    text-align: left !important;
+}
+
+#landing-4 .text-light {
+    color: var(--color-text-strong) !important;
+}
+
+#landing-4 p {
+    color: var(--color-text) !important;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+#landing-4 .choice-title {
+    color: var(--color-text-strong) !important;
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+/* small portals: a teal rim around each round photo */
+#landing-4 img {
+    width: 165px;
+    height: 165px;
+    padding: 6px;
+    border: 1px solid var(--color-secondary);
+    box-shadow: 0 0 24px -8px var(--color-secondary);
+}
+
+/* ---------- tablets and phones: the portal drops below the buttons ---------- */@media screen and (width <= 991px) {
+    /* navbar is 56px here */
+    #main-landing-heading-wrapper {
+        padding-top: calc(20vh - 56px + var(--spacing-xl));
+    }
+
+    .portal {
+        top: auto;
+        bottom: 88px;
+        right: 8.333%;
+        width: min(44vw, 340px);
+    }
+
+    .hero-word {
+        right: auto;
+        left: 8.333%;
+        transform-origin: bottom left;
+    }
+}
+
+/* ---------- phones ---------- */
+@media screen and (width < 768px) {
+    #landing .btn.btn-secondary-portal,
+    #landing #view-flights-btn {
+        padding: var(--spacing-md);
+        letter-spacing: 0.2em;
+        white-space: nowrap;
+    }
+
+    .hero-word {
+        font-size: 3.5rem;
+    }
+
+    #landing-2 > .text-center {
+        padding-left: 8.333%;
+        padding-right: 8.333%;
+    }
+
+    #landing-3-wrapper {
+        margin: 0 8.333%;
+        padding-left: var(--spacing-lg) !important;
+    }
+}

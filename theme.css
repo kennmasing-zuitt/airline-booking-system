@@ -1,0 +1,381 @@
+/*
+ * Hiraya — "Mystical Escape" theme.
+ * Source of truth: DESIGN.md (repo root). Figma: "Hiraya — Mystical Escape Theme".
+ * Load AFTER bootstrap.min.css and index.css. Dark is the default; Light follows the
+ * visitor's system setting (prefers-color-scheme).
+ * This file holds the tokens and the parts shared by every page (base, nav, buttons,
+ * fields, cards, footer). Page-specific rules live in their own file (home.css).
+ */
+
+/* ---------- tokens: Dark (default) ---------- */
+:root {
+    color-scheme: dark;
+
+    --color-primary: #ff2bd6;
+    --color-primary-signal: #ff7ae6;
+    --color-on-primary: #04141a;
+    --color-secondary: #00f5d4;
+    --color-on-secondary: #04141a;
+    --color-background: #04141a;
+    --color-surface: #0a1e26;
+    --color-surface-raised: #122a34;
+    --color-concrete: #2a2d33;
+    --color-concrete-light: #8e8c9c;
+    --color-dusk-indigo: #140e3a;
+    --color-dusk-violet: #3e1a5c;
+    --color-text: #c4ece8;
+    --color-text-strong: #ffffff;
+    --color-text-muted: #8aa7b0;
+    --color-error: #ff7a5c;
+
+    /* not DESIGN.md tokens: these stay dark in both modes (the logo art is white;
+       the portal always opens onto the night) */
+    --logo-slab: #122a34;
+    --portal-void: #04141a;
+    /* veil over photos so text on them keeps AA contrast */
+    --photo-veil: linear-gradient(180deg, rgba(4, 20, 26, 0.55) 0%, rgba(4, 20, 26, 0.88) 100%);
+    --glow: 55%;
+
+    --font-display: "Gloock", Georgia, serif;
+    --font-body: "Instrument Sans", system-ui, sans-serif;
+    --font-label: "Jura", "Instrument Sans", sans-serif;
+    --font-data: "DM Mono", ui-monospace, monospace;
+
+    --radius-none: 0px;
+    --radius-sm: 2px;
+    --radius-full: 9999px;
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 40px;
+    --spacing-xxl: 64px;
+
+    /* legacy names used by index.css and the page stylesheets, pointed at the new tokens */
+    --bg-dark: var(--color-background);
+    --bg-mid: var(--color-surface);
+    --bg-panel: var(--color-surface);
+    --cyan: var(--color-secondary);
+    --pink: var(--color-primary);
+    --pink-muted: var(--color-primary-signal);
+    --blue: var(--color-secondary);
+    --text-soft: var(--color-text-muted);
+    --text-light: var(--color-text-strong);
+    --text-muted: var(--color-text);
+    --text-success: var(--color-secondary);
+    --card-title: var(--color-text-strong);
+    --card-bg: var(--color-surface);
+    --booking-card-bg: var(--color-surface-raised);
+    --font-inter: var(--font-body);
+    --font-archivo: var(--font-display);
+}
+
+/* ---------- tokens: Light ("Daylight Concrete") ---------- */
+@media (prefers-color-scheme: light) {
+    :root {
+        color-scheme: light;
+
+        --color-primary: #be1194;
+        --color-primary-signal: #a30f7e;
+        --color-on-primary: #ffffff;
+        --color-secondary: #00756a;
+        --color-on-secondary: #ffffff;
+        --color-background: #ecedea;
+        --color-surface: #f6f7f4;
+        --color-surface-raised: #ffffff;
+        --color-concrete: #d3d1cb;
+        --color-concrete-light: #63616b;
+        --color-dusk-indigo: #ded6f3;
+        --color-dusk-violet: #cbb8ea;
+        --color-text: #1f3036;
+        --color-text-strong: #04141a;
+        --color-text-muted: #53646a;
+        --color-error: #ae3519;
+
+        --photo-veil: linear-gradient(180deg, rgba(236, 237, 234, 0.7) 0%, rgba(236, 237, 234, 0.9) 100%);
+        --glow: 35%;
+    }
+}
+
+/* ---------- base ---------- */
+html {
+    background-color: var(--color-background);
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+}
+
+a {
+    color: var(--color-secondary);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary-signal) !important;
+    outline-offset: 3px;
+}
+
+.btn:focus,
+.form-control:focus,
+.navbar-toggler:focus {
+    box-shadow: none !important;
+}
+
+hr {
+    background-color: var(--color-concrete);
+    opacity: 1;
+}
+
+.label {
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+/* ---------- navigation ---------- */
+#navbar {
+    background-color: var(--color-background) !important;
+    border-bottom: 1px solid var(--color-concrete) !important;
+}
+
+#logo-wrapper,
+#footer-logo-wrapper,
+#footer-logo-other-wrapper {
+    background-color: var(--logo-slab);
+    box-shadow: inset 0 -2px 0 var(--color-secondary);
+}
+
+#navbar .nav-link {
+    color: var(--color-text) !important;
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+#navbar .nav-link.active {
+    color: var(--color-text-strong) !important;
+    box-shadow: inset 0 -2px 0 var(--color-secondary);
+}
+
+#navbar .nav-link:hover,
+.custom-hover-navlink:hover {
+    color: var(--color-secondary) !important;
+}
+
+@media screen and (width <= 991px) {
+    #navbar {
+        border-bottom: 1px solid var(--color-concrete) !important;
+    }
+
+    .navbar-collapse {
+        background-color: var(--color-background);
+        border-bottom: 1px solid var(--color-concrete) !important;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .navbar-dark .navbar-toggler {
+        border-color: var(--color-concrete);
+    }
+
+    .navbar-dark .navbar-toggler-icon {
+        filter: invert(1);
+    }
+}
+
+/* ---------- buttons ---------- */
+/* primary: the one magenta action per screen */
+.btn.flight-search-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border: 0;
+    border-radius: var(--radius-none);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary) !important;
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    box-shadow: 0 0 24px -6px color-mix(in srgb, var(--color-primary) var(--glow), transparent);
+}
+
+.btn.flight-search-submit-btn:hover {
+    background-color: var(--color-primary-signal);
+    color: var(--color-on-primary) !important;
+}
+
+/* secondary: everything that is not the main action */
+.btn.btn-secondary-portal,
+#view-flights-btn,
+.newsletter .btn.flight-search-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-none);
+    background-color: var(--color-surface);
+    color: var(--color-secondary) !important;
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    box-shadow: none;
+}
+
+.btn.btn-secondary-portal:hover,
+#view-flights-btn:hover,
+.newsletter .btn.flight-search-submit-btn:hover {
+    border: 1px solid var(--color-secondary);
+    background-color: var(--color-surface-raised);
+    color: var(--color-secondary) !important;
+}
+
+/* ---------- fields ---------- */
+.form-label {
+    color: var(--color-text-muted);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+.form-control {
+    min-height: 56px;
+    background: var(--color-background);
+    border: 1px solid var(--color-concrete) !important;
+    border-radius: var(--radius-none) !important;
+    color: var(--color-text-strong) !important;
+    font-family: var(--font-data);
+    font-size: 0.9375rem;
+    letter-spacing: 0.06em;
+}
+
+.form-control::placeholder {
+    color: var(--color-text-muted);
+}
+
+.form-control:focus {
+    background: var(--color-background);
+    border-color: var(--color-concrete) !important;
+    border-bottom: 2px solid var(--color-primary-signal) !important;
+}
+
+select.form-control {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300f5d4' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+}
+
+@media (prefers-color-scheme: light) {
+    select.form-control {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300756a' stroke-width='1.5'/%3E%3C/svg%3E");
+    }
+}
+
+/* ---------- cards ---------- */
+.common-card {
+    background-color: var(--color-surface) !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.common-card:hover,
+.common-card:focus-within {
+    background-color: var(--color-surface-raised) !important;
+    box-shadow: inset 2px 0 0 var(--color-secondary);
+}
+
+.common-card .card-img-top {
+    border-radius: var(--radius-none);
+}
+
+.common-card .card-text {
+    color: var(--color-text-muted) !important;
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.common-card .card-title {
+    color: var(--color-text-strong) !important;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.common-card .card-link {
+    color: var(--color-secondary) !important;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+@media (prefers-color-scheme: light) {
+    .arrow-next {
+        filter: invert(1);
+    }
+}
+
+/* ---------- footer ---------- */
+#footer-main,
+#footer-subpage {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-concrete);
+    color: var(--color-text-muted);
+}
+
+.footer-column > h4 {
+    color: var(--color-text-strong);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.footer-column li,
+.footer-column p,
+.footer-column .privacy-disclaimer,
+.footer-link,
+#copyright {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-weight: 400;
+}
+
+.footer-column li {
+    font-size: 0.875rem;
+    line-height: 1.9;
+}
+
+#copyright {
+    font-family: var(--font-data);
+    letter-spacing: 0.06em;
+}
+
+.footer-column li a:hover,
+.footer-link a:hover {
+    color: var(--color-secondary) !important;
+}
