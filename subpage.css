@@ -3,10 +3,12 @@
  * (dusk header band with the hollow headline, subpage footer, focus ring).
  * Load after theme.css; page-specific rules go in the page's own file
  * (flightListings.css). Tokens come from theme.css; DESIGN.md has the rules.
- * Pages that use this file: flightListings.html, the six destination pages and
- * the six booking pages. The about/contact/confirmation restyle adds its <link> too.
- * Rules the destination and booking pages share (subheading title, details
- * layout, section title, booking summary) live here, not in their page files.
+ * Pages that use this file: flightListings.html, the six destination pages, the
+ * six booking pages, about.html, contact.html and confirmation.html.
+ * Rules two page groups share live here, not in their page files: subheading
+ * title, display header, details layout, section title, booking summary
+ * (destination + booking), fields (booking + contact), info card and content
+ * frame (about + contact + confirmation).
  */
 
 /* ---------- focus: teal ring (DESIGN.md: elevation), not magenta ---------- */
@@ -96,10 +98,11 @@
 }
 
 /* ---------- header subheading: a title from tablets up ---------- */
-/* destination and booking pages (Figma: Instrument Sans 16 on phones, 20 semibold
-   from 768); Flight listings keeps the base rule above */
+/* destination, booking, about, contact and confirmation pages (Figma: Instrument
+   Sans 16 on phones, 20 semibold from 768); Flight listings keeps the base rule */
 .destination-header #common-landing-subheading-wrapper > p,
-.booking-header #common-landing-subheading-wrapper > p {
+.booking-header #common-landing-subheading-wrapper > p,
+.display-header #common-landing-subheading-wrapper > p {
     max-width: none;
     font-size: 1rem;
     font-weight: 400;
@@ -108,11 +111,36 @@
 
 @media screen and (width >= 768px) {
     .destination-header #common-landing-subheading-wrapper > p,
-    .booking-header #common-landing-subheading-wrapper > p {
+    .booking-header #common-landing-subheading-wrapper > p,
+    .display-header #common-landing-subheading-wrapper > p {
         font-size: 1.25rem;
         font-weight: 600;
         line-height: 1.3;
     }
+}
+
+/* ---------- display header: booking, about, contact, confirmation ---------- */
+/* DESIGN.md display line height (0.85), the headline 40px under the slab and
+   the Figma gaps under it. Each page file sets, on the h1:
+   --headline-measure  max-width that gives the mockup's line breaks
+   --headline-fit      its longest line in em, so the size never outgrows the column
+   --headline-drop     how far the stretched last line's ink sits below the box
+   and may change --headline-size (48px at 390, 96px at 1440 by default). */
+:is(.booking-header, .display-header) #common-landing-mainheading-wrapper > h1 {
+    --headline-size: clamp(3rem, 1.886rem + 4.571vw, 6rem);
+    max-width: var(--headline-measure);
+    /* the slab-to-headline 40px is measured to the letters' tops (Figma); at
+       line-height 0.85 the stretched ascenders start right at the line box */
+    margin-top: 0.0125em;
+    font-size: min(var(--headline-size), calc(100cqi / var(--headline-fit)));
+    line-height: 0.85;
+    /* then the Figma gap to the subheading: 20px on phones, 28px at 1440 */
+    margin-bottom: calc(var(--headline-drop) + clamp(20px, 17px + 0.762vw, 28px));
+}
+
+:is(.booking-header, .display-header) #common-landing-heading-wrapper {
+    /* Figma: 56px under the subheading on phones, 72px at 1440 */
+    padding-bottom: clamp(56px, 50px + 1.524vw, 72px);
 }
 
 /* ---------- content: main column | 48px | booking summary ---------- */
@@ -263,8 +291,241 @@
     }
 }
 
+/* ---------- field / field-label / field-error (DESIGN.md) ---------- */
+/* booking pages (passenger form) and contact (message and subscribe forms) */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    min-width: 0;
+}
+
+.field-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+    min-height: 20px;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+.field-optional {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.2; /* keeps the label row at Figma's 20px */
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.field .form-control {
+    padding: var(--spacing-md);
+    line-height: 1.3;
+}
+
+.field textarea.form-control {
+    min-height: 136px;
+    resize: vertical;
+}
+
+/* the empty date shows the browser's own mm/dd/yyyy: muted like a placeholder
+   (theme.css sets the value colour with !important) */
+.field input[type="date"].form-control:invalid {
+    color: var(--color-text-muted) !important;
+}
+
+/* focus: Primary Signal edge with a 2px underline and a soft bloom; the bloom
+   stands in for the ring the rest of the page uses */
+.field .form-control:focus {
+    border: 1px solid var(--color-primary-signal) !important;
+    border-bottom-width: 2px !important;
+    box-shadow: 0 0 12px -4px var(--color-primary-signal) !important;
+}
+
+.field .form-control:focus-visible {
+    outline: none !important;
+}
+
+/* error: only after the visitor has touched the field (or tried to submit) */
+.field .form-control:user-invalid {
+    border: 1px solid var(--color-error) !important;
+    border-bottom-width: 2px !important;
+}
+
+.field .form-control:user-invalid:focus {
+    box-shadow: 0 0 12px -4px var(--color-error) !important;
+}
+
+.field-error {
+    display: none;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    margin: 0;
+    color: var(--color-error);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.field-error svg {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin-top: 2.5px; /* centred on the first 21px line */
+}
+
+.form-control:user-invalid ~ .field-error {
+    display: flex;
+}
+
+/* ---------- content frame: about, contact, confirmation ---------- */
+/* Figma: 64px above; below, 64px on phones and 96px at 1440; 64px between
+   the blocks, 1px Concrete dividers */
+.page-content {
+    min-height: 0;
+    padding: var(--spacing-xxl) 0 clamp(64px, 52.1px + 3.048vw, 96px);
+    background: var(--color-background);
+}
+
+.page-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xxl);
+}
+
+.page-stack > hr {
+    margin: 0;
+}
+
+/* a block of headline + text: 16px apart (Figma) */
+.page-prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    min-width: 0;
+}
+
+.page-prose > * {
+    margin: 0;
+}
+
+.page-prose > p {
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+/* ---------- info card: about (Value) and contact (Contact) ---------- */
+/* photo, tagline, then a serif title and text (Value) or the details (Contact).
+   Three across from 800px; cards share the tallest one's height (grid stretch) */
+.info-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@container details-frame (width >= 800px) {
+    .info-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.info-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: var(--color-surface);
+    container-type: inline-size;
+}
+
+.info-card-photo {
+    display: block;
+    width: 100%;
+    height: 96px;
+    object-fit: cover;
+}
+
+.info-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+}
+
+.info-card-body > * {
+    margin: 0;
+}
+
+/* label face; tracked 0.12em, not 0.32em, so the taglines fit the card (Figma) */
+.info-card-tagline {
+    color: var(--color-text-muted);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.info-card-title {
+    color: var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+}
+
+.info-card-text {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Contact style: an address in body text, numbers and emails in DM Mono */
+.info-card-value {
+    color: var(--color-text-strong);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-style: normal;
+    line-height: 1.55;
+}
+
+.info-card-data {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: 0;
+    list-style: none;
+    color: var(--color-text-strong);
+    font-family: var(--font-data);
+    /* 15px; smaller only when the card is too narrow for
+       "suggestions@hiraya.com" (22 characters, about 15em) */
+    font-size: min(0.9375rem, calc((100cqi - 2 * var(--spacing-lg)) / 15.2));
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+}
+
 /* ---------- footer ---------- */
+/* (display, position and z-index came from common.css, now removed) */
 #footer-subpage {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
     height: auto;
     padding: var(--spacing-xl) 0;
 }
