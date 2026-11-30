@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/kennmasing-zuitt/airline-booking-system/compare/v1.1.0...v1.1.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* wave drift runs for every visitor (no reduced-motion opt-out) ([#20](https://github.com/kennmasing-zuitt/airline-booking-system/issues/20)) ([7f7b099](https://github.com/kennmasing-zuitt/airline-booking-system/commit/7f7b099a6677bb9f9285adb664039ab4b2ebb5d3))
+
 ## [1.1.0](https://github.com/kennmasing-zuitt/airline-booking-system/compare/v1.0.0...v1.1.0) (2026-11-30)
 
 
