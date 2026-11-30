@@ -3,6 +3,17 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script>
+            /* colour mode: apply the saved choice before the first paint (theme-switch.js handles the switch) */
+            (function () {
+                var root = document.documentElement;
+                root.classList.add("js");
+                try {
+                    var mode = localStorage.getItem("hiraya-theme");
+                    if (mode === "light" || mode === "dark") root.setAttribute("data-theme", mode);
+                } catch (e) {}
+            })();
+        </script>
         <link
             href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
             rel="stylesheet"
@@ -73,14 +84,14 @@
                                 <a
                                     class="nav-link px-2 custom-hover-navlink"
                                     href="./index.html"
-                                    >Home</a
+                                    ><span class="nav-link-text">Home</span></a
                                 >
                             </li>
                             <li class="nav-item">
                                 <a
                                     class="nav-link px-2 custom-hover-navlink"
                                     href="./flightListings.html"
-                                    >Flights</a
+                                    ><span class="nav-link-text">Flights</span></a
                                 >
                             </li>
                             <li class="nav-item">
@@ -88,17 +99,63 @@
                                     class="nav-link active px-2 custom-hover-navlink"
                                     aria-current="page"
                                     href="./about.html"
-                                    >About</a
+                                    ><span class="nav-link-text">About</span></a
                                 >
                             </li>
                             <li class="nav-item">
                                 <a
                                     class="nav-link px-2 custom-hover-navlink"
                                     href="./contact.html"
-                                    >Contact</a
+                                    ><span class="nav-link-text">Contact</span></a
                                 >
                             </li>
                         </ul>
+                    </div>
+                    <div
+                        class="theme-switch"
+                        role="radiogroup"
+                        aria-label="Colour mode"
+                    >
+                        <button
+                            type="button"
+                            role="radio"
+                            aria-checked="true"
+                            aria-label="Use device setting"
+                            data-theme-value="system"
+                        >
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                                <path d="M2.5 3.5h11v7h-11z" />
+                                <path d="M5.5 14.25h5M8 14.25v-3" />
+                            </svg>
+                        </button>
+                        <button
+                            type="button"
+                            role="radio"
+                            aria-checked="false"
+                            aria-label="Light mode"
+                            data-theme-value="light"
+                            tabindex="-1"
+                        >
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                                <circle cx="8" cy="8" r="2.25" />
+                                <path d="M8 .75v2M8 13.25v2M.75 8h2M13.25 8h2M2.87 2.87l1.42 1.42M11.71 11.71l1.42 1.42M2.87 13.13l1.42-1.42M11.71 4.29l1.42-1.42" />
+                            </svg>
+                        </button>
+                        <button
+                            type="button"
+                            role="radio"
+                            aria-checked="false"
+                            aria-label="Dark mode"
+                            data-theme-value="dark"
+                            tabindex="-1"
+                        >
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <clipPath id="theme-switch-moon">
+                                    <path d="M13.6 10.2C12.5096 10.6364 11.3151 10.7433 10.1646 10.5073C9.01412 10.2713 7.95817 9.70279 7.12769 8.87231C6.29721 8.04183 5.72873 6.98588 5.49272 5.83537C5.25671 4.68485 5.36355 3.49037 5.8 2.4C4.87832 2.76893 4.06259 3.36079 3.42592 4.12254C2.78926 4.88429 2.35156 5.79211 2.15206 6.76463C1.95256 7.73716 1.9975 8.74399 2.28285 9.69487C2.5682 10.6458 3.08503 11.511 3.78703 12.213C4.48903 12.915 5.35425 13.4318 6.30513 13.7172C7.25601 14.0025 8.26284 14.0474 9.23537 13.8479C10.2079 13.6484 11.1157 13.2107 11.8775 12.5741C12.6392 11.9374 13.2311 11.1217 13.6 10.2Z" />
+                                </clipPath>
+                                <path clip-path="url(#theme-switch-moon)" d="M13.6 10.2C12.5096 10.6364 11.3151 10.7433 10.1646 10.5073C9.01412 10.2713 7.95817 9.70279 7.12769 8.87231C6.29721 8.04183 5.72873 6.98588 5.49272 5.83537C5.25671 4.68485 5.36355 3.49037 5.8 2.4C4.87832 2.76893 4.06259 3.36079 3.42592 4.12254C2.78926 4.88429 2.35156 5.79211 2.15206 6.76463C1.95256 7.73716 1.9975 8.74399 2.28285 9.69487C2.5682 10.6458 3.08503 11.511 3.78703 12.213C4.48903 12.915 5.35425 13.4318 6.30513 13.7172C7.25601 14.0025 8.26284 14.0474 9.23537 13.8479C10.2079 13.6484 11.1157 13.2107 11.8775 12.5741C12.6392 11.9374 13.2311 11.1217 13.6 10.2Z" />
+                            </svg>
+                        </button>
                     </div>
                     <div class="col-lg-2"></div>
                 </div>
@@ -296,5 +353,6 @@
             integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
             crossorigin="anonymous"
         ></script>
+        <script src="./theme-switch.js?v=1.0.0" defer></script> <!-- x-release-please-version -->
     </body>
 </html>
