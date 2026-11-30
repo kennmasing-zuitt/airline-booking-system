@@ -1,0 +1,315 @@
+/*
+ * Hiraya home page (index.html) in the "Mystical Escape" theme.
+ * Load after theme.css. Tokens come from theme.css; see DESIGN.md for the rules.
+ */
+
+/* ---------- hero: dusk sky + hollow headline ---------- */
+#landing {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: max(640px, calc(100vh - 10vh));
+    background: linear-gradient(180deg, var(--color-dusk-indigo) 0%, var(--color-dusk-indigo) 35%, var(--color-dusk-violet) 100%);
+}
+
+#main-landing-heading-wrapper {
+    position: relative;
+    z-index: 2;
+    /* clear the logo slab (20vh) that hangs below the navbar (10vh) */
+    padding-top: calc(10vh + var(--spacing-xl));
+}
+
+
+/* hollow, stretched-height serif (the canvas's display type) */
+#landing-mainheading-wrapper > h1 {
+    max-width: 11ch;
+    /* transform does not change layout: reserve the extra 0.45 x 2 lines of height
+       plus the stretched descenders (p, y) so they clear the subheading */
+    margin-bottom: 1.2em;
+    color: transparent !important;
+    -webkit-text-stroke: 1.5px var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 2rem + 4vw, 6rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    transform: scaleY(1.45);
+    transform-origin: top left;
+}
+
+/* browsers without text-stroke get solid text instead of invisible text */
+@supports not (-webkit-text-stroke: 1px black) {
+    #landing-mainheading-wrapper > h1 {
+        color: var(--color-text-strong) !important;
+    }
+}
+
+#landing-subheading-wrapper > h3 {
+    max-width: 32ch;
+    margin-top: var(--spacing-md);
+    color: var(--color-text) !important;
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+#landing > .d-flex.flex-row {
+    position: relative;
+    z-index: 2;
+    margin-top: var(--spacing-lg);
+}
+
+/* ---------- search tabs: a quiet step row ---------- */
+#flight-search-tab {
+    position: relative;
+    z-index: 2;
+}
+
+#flight-search-btn-wrapper-1,
+#flight-search-btn-wrapper-2,
+#flight-search-btn-wrapper-3,
+#flight-search-btn-wrapper-4 {
+    height: 56px;
+    background-color: var(--color-surface);
+    border: 0 !important;
+    border-right: 1px solid var(--color-concrete) !important;
+    border-radius: var(--radius-none) !important;
+    box-shadow: none;
+}
+
+#flight-search-btn-wrapper-1 {
+    box-shadow: inset 0 2px 0 var(--color-secondary);
+}
+
+#flight-search-btn-wrapper-4 {
+    border-right: 0 !important;
+}
+
+#flight-search-btn-wrapper-1:hover,
+#flight-search-btn-wrapper-2:hover,
+#flight-search-btn-wrapper-3:hover,
+#flight-search-btn-wrapper-4:hover {
+    box-shadow: inset 0 2px 0 var(--color-secondary);
+}
+
+.flight-search-btn {
+    color: var(--color-text-strong) !important;
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+.flight-search-btn:disabled {
+    opacity: 1;
+    color: var(--color-text-muted) !important;
+}
+
+:is(
+        #flight-search-btn-wrapper-1,
+        #flight-search-btn-wrapper-2,
+        #flight-search-btn-wrapper-3,
+        #flight-search-btn-wrapper-4
+    ):hover
+    .flight-search-btn:not(:disabled) {
+    color: var(--color-secondary) !important;
+}
+
+/* ---------- search form + featured destinations ---------- */
+#landing-2 {
+    min-height: 0;
+    padding-bottom: var(--spacing-xxl) !important;
+    background: var(--color-background);
+}
+
+#flight-search-input-wrapper {
+    min-height: 0;
+    padding: var(--spacing-lg) var(--spacing-md);
+    background-color: var(--color-surface);
+    border: 0 !important;
+    border-top: 1px solid var(--color-concrete) !important;
+    border-radius: var(--radius-none) !important;
+}
+
+#flight-search-input-wrapper form {
+    gap: var(--spacing-lg);
+    align-items: flex-end;
+}
+
+#flight-search-input-wrapper .form-group,
+#flight-search-input-wrapper form > div {
+    flex: 1 1 0;
+    max-width: none;
+}
+
+#flight-search-input-wrapper .form-label {
+    margin-bottom: var(--spacing-sm);
+}
+
+/* section heads sit on the hard left edge, not centred */
+#landing-2 > .text-center {
+    padding-top: var(--spacing-xxl) !important;
+    padding-bottom: var(--spacing-lg) !important;
+    padding-left: 16.666%;
+    padding-right: 16.666%;
+    text-align: left !important;
+}
+
+#landing-2 h3,
+#landing-4 h3 {
+    color: var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 1.2vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+#featured-destination-cards {
+    gap: var(--spacing-lg);
+}
+
+#featured-destination-cards > .common-card {
+    margin: 0 !important;
+}
+
+#landing-2 .common-card.text-center {
+    text-align: left !important;
+}
+
+#landing-2 .common-card .card-body {
+    padding: var(--spacing-lg);
+}
+
+#landing-2 .common-card .card-text {
+    margin: 0 0 var(--spacing-sm) !important;
+    padding: 0 !important;
+}
+
+#landing-2 .common-card .card-title {
+    margin-bottom: var(--spacing-md);
+}
+
+/* ---------- "Beyond the Horizon": photo under a veil, light slit on the left ---------- */
+#landing-3 {
+    display: flex;
+    align-items: center;
+    min-height: max(520px, 60vh);
+    background: var(--photo-veil), url("./images/heroBanner2.webp") center/cover no-repeat;
+    text-align: left !important;
+}
+
+#landing-3-wrapper {
+    align-items: flex-start !important;
+    padding: var(--spacing-lg) 0 var(--spacing-lg) var(--spacing-xl) !important;
+    border-left: 2px solid var(--color-secondary);
+}
+
+#landing-3 h2 {
+    max-width: 14ch;
+    color: var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.8rem + 2.6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1;
+}
+
+#landing-3 p {
+    max-width: 46ch;
+    margin-top: var(--spacing-md);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+#landing-3-wrapper > .pt-5 {
+    padding-top: var(--spacing-xl) !important;
+}
+
+/* ---------- "Why journey with Hiraya?" ---------- */
+#landing-4 {
+    min-height: 0;
+    padding-bottom: var(--spacing-xxl);
+    background: var(--color-surface);
+}
+
+#landing-4-wrapper {
+    padding-top: var(--spacing-xxl);
+}
+
+#landing-4-wrapper > .text-center {
+    text-align: left !important;
+}
+
+#landing-4 .text-light {
+    color: var(--color-text-strong) !important;
+}
+
+#landing-4 p {
+    color: var(--color-text) !important;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+#landing-4 .choice-title {
+    color: var(--color-text-strong) !important;
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+#landing-4-wrapper > .d-flex {
+    justify-content: center;
+    align-items: center; /* centres the stacked column on phones too */
+    gap: var(--spacing-xxl);
+}
+
+#landing-4-wrapper > .d-flex > div {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0 !important;
+}
+
+/* a teal rim around each round photo */
+#landing-4 img {
+    width: 165px;
+    height: 165px;
+    padding: 6px;
+    border: 1px solid var(--color-secondary);
+    box-shadow: 0 0 24px -8px var(--color-secondary);
+}
+
+/* ---------- tablets and phones ---------- */
+@media screen and (width <= 991px) {
+    /* navbar is 56px here */
+    #main-landing-heading-wrapper {
+        padding-top: calc(20vh - 56px + var(--spacing-xl));
+    }
+}
+
+/* ---------- phones ---------- */
+@media screen and (width < 768px) {
+    #landing .btn.btn-secondary-outline,
+    #landing #view-flights-btn {
+        padding: var(--spacing-md);
+        letter-spacing: 0.2em;
+        white-space: nowrap;
+    }
+
+
+    #landing-2 > .text-center {
+        padding-left: 8.333%;
+        padding-right: 8.333%;
+    }
+
+    #landing-3-wrapper {
+        margin: 0 8.333%;
+        padding-left: var(--spacing-lg) !important;
+    }
+}

@@ -9,11 +9,14 @@
             integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
             crossorigin="anonymous"
         />
+        <meta name="color-scheme" content="dark light" />
         <link rel="stylesheet" href="./index.css" />
+        <link rel="stylesheet" href="./theme.css" />
+        <link rel="stylesheet" href="./home.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Gloock&family=Instrument+Sans:wght@400;600&family=Jura:wght@500;600&display=swap"
             rel="stylesheet"
         />
         <title>Hiraya</title>
@@ -121,7 +124,7 @@
                 </div>
                 <div class="d-flex flex-row">
                     <div class="offset-1 offset-md-2 pt-3">
-                        <a href="./flightListings.html" class="btn w-100 flight-search-submit-btn">
+                        <a href="./flightListings.html" class="btn w-100 btn-secondary-outline">
                             Book Now
                         </a>
                     </div>
@@ -589,36 +592,36 @@
                         <figure class="mx-3 col-1">
                             <a href="https://facebook.com" target="_blank">
                                 <img
-                                    src="./images/communication.png"
+                                    src="./images/social-facebook.svg"
                                     alt="facebook"
-                                    class="img-fluid"
+                                    class="img-fluid social-icon"
                                 />
                             </a>
                         </figure>
                         <figure class="mx-3 col-1">
                             <a href="https://instagram.com" target="_blank">
                                 <img
-                                    src="./images/instagram.png"
+                                    src="./images/social-instagram.svg"
                                     alt="instagram"
-                                    class="img-fluid"
+                                    class="img-fluid social-icon"
                                 />
                             </a>
                         </figure>
                         <figure class="mx-3 col-1">
                             <a href="https://x.com" target="_blank">
                                 <img
-                                    src="./images/twitter.png"
-                                    alt="twitter"
-                                    class="img-fluid"
+                                    src="./images/social-x.svg"
+                                    alt="x"
+                                    class="img-fluid social-icon"
                                 />
                             </a>
                         </figure>
                         <figure class="mx-3 col-1">
                             <a href="https://tiktok.com" target="_blank">
                                 <img
-                                    src="./images/tik-tok.png"
+                                    src="./images/social-tiktok.svg"
                                     alt="tiktok"
-                                    class="img-fluid"
+                                    class="img-fluid social-icon"
                                 />
                             </a>
                         </figure>
@@ -654,11 +657,19 @@
                     </div>
 
                     <div class="d-none d-md-flex col-md-4 justify-content-end">
-                        <div id="footer-logo-wrapper">
+                        <div
+                            id="footer-logo-wrapper"
+                            class="d-flex flex-column justify-content-center align-items-center"
+                        >
                             <img
-                                src="./images/hirayaLogo.png"
-                                class="img-fluid h-50 w-auto mx-3 mt-3"
+                                src="./images/hirayaLogoSymbol.png"
+                                alt=""
+                                class="img-fluid footer-logo-symbol"
+                            />
+                            <img
+                                src="./images/hirayaLogoText.png"
                                 alt="Hiraya logo"
+                                class="img-fluid footer-logo-text"
                             />
                         </div>
                     </div>
