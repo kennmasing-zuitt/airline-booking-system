@@ -9,14 +9,18 @@
             integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
             crossorigin="anonymous"
         />
+        <meta name="color-scheme" content="dark light" />
         <link rel="stylesheet" href="./index.css" />
+        <link rel="stylesheet" href="./theme.css" />
+        <link rel="stylesheet" href="./subpage.css" />
+        <link rel="stylesheet" href="./flightListings.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Gloock&family=Instrument+Sans:wght@400;600&family=Jura:wght@500;600&display=swap"
             rel="stylesheet"
         />
-        <title>Hiraya</title>
+        <title>Flights | Hiraya</title>
         <link rel="icon" href="./images/favicon.svg" type="image/svg+xml" />
         <link rel="icon" href="./images/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="./images/apple-touch-icon.png" />
@@ -67,15 +71,15 @@
                         >
                             <li class="nav-item mt-3 mt-md-0">
                                 <a
-                                    class="nav-link active px-2 custom-hover-navlink"
-                                    aria-current="page"
+                                    class="nav-link px-2 custom-hover-navlink"
                                     href="./index.html"
                                     >Home</a
                                 >
                             </li>
                             <li class="nav-item">
                                 <a
-                                    class="nav-link px-2 custom-hover-navlink"
+                                    class="nav-link active px-2 custom-hover-navlink"
+                                    aria-current="page"
                                     href="./flightListings.html"
                                     >Flights</a
                                 >
@@ -116,322 +120,341 @@
                         id="common-landing-subheading-wrapper"
                         class="col-10 offset-1 col-md-8 offset-md-2"
                     >
-                        <h3>Seek what lies beyond.</h3>
+                        <p>Seek what lies beyond.</p>
                     </div>
                 </div>
             </section>
-            <section id="flight-listing-content" class="container-fluid">
-                <div
-                    class="d-flex flex-column flex-md-row col-10 offset-1 col-md-8 offset-md-2 pt-5 pb-0 pb-md-3"
-                >
-                    <div
-                        class="justify-content-start my-3 my-md-0 me-0 me-md-3 common-card text-center flex-fill"
-                    >
-                        <div class="card border-0 bg-transparent rounded-0">
+            <section
+                id="flight-listing-content"
+                class="container-fluid m-0 px-0"
+                aria-labelledby="flight-listing-count"
+            >
+                <div class="col-10 offset-1 col-md-8 offset-md-2">
+                    <div class="flight-listing-header">
+                        <h2 id="flight-listing-count">6 destinations</h2>
+                        <p>From Manila</p>
+                    </div>
+                    <ul class="flight-listing-cards list-unstyled m-0">
+                        <li class="flight-card">
                             <img
                                 src="./images/antique-card.webp"
-                                class="card-img-top img-fluid"
+                                class="flight-card-photo"
                                 alt="antique"
                             />
-                            <div class="card-body">
-                                <p class="card-text p-1 m-1">
-                                    Power of the Shaman
+                            <div class="flight-card-body">
+                                <div class="flight-card-main">
+                                    <p class="flight-card-tagline">
+                                        Power of the Shaman
+                                    </p>
+                                    <h3 class="flight-card-title">Antique</h3>
+                                </div>
+                                <p class="flight-card-fare">
+                                    <span class="flight-card-fare-from">From</span>
+                                    <span class="fare-price"
+                                        ><span class="fare-currency">PHP</span>
+                                        <span class="fare-amount">2,500</span></span
+                                    >
                                 </p>
-                                <h5 class="card-title">Antique</h5>
-                                <div
-                                    class="specifics-details d-flex flex-column flex-md-row justify-content-center pt-3 pt-md-2"
-                                >
-                                    <p class="col-12 col-md-4">
-                                        Departure: Manila - Antique
+                                <div class="flight-card-route">
+                                    <p class="route-line">
+                                        <span>Manila</span>
+                                        <span class="route-line-rule" aria-hidden="true"></span>
+                                        <span class="visually-hidden">to</span>
+                                        <span>Antique</span>
                                     </p>
-                                    <span class="d-none d-md-block">|</span>
-                                    <p class="col-12 col-md-3">
-                                        Duration: 1h 20m
-                                    </p>
-                                    <span class="d-none d-md-block">|</span>
-                                    <p class="col-12 col-md-3">
-                                        Starting from: &#8369;2500
+                                    <p class="flight-card-duration">
+                                        <span class="visually-hidden">Flight time</span>
+                                        <time datetime="PT1H20M">1H 20M</time>
                                     </p>
                                 </div>
                                 <a
                                     href="./antique.html"
-                                    class="card-link text-reset text-decoration-none"
-                                >
-                                    <img
-                                        src="./images/next-white.png"
-                                        alt=""
-                                        class="img-fluid arrow-next"
-                                    />
-                                    Consult the keeper of the threshold</a
+                                    class="flight-card-link stretched-link"
+                                    ><svg
+                                        class="flight-card-arrow"
+                                        viewBox="0 0 16 16"
+                                        width="16"
+                                        height="16"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                    >
+                                        <path d="M3 8H12M8.5 11.5L12 8L8.5 4.5" /></svg
+                                    >Consult the keeper of the threshold</a
                                 >
                             </div>
-                        </div>
-                    </div>
-                    <div
-                        class="justify-content-end common-card text-center ms-0 ms-md-3 flex-fill"
-                    >
-                        <div class="card border-0 bg-transparent rounded-0">
+                        </li>
+                        <li class="flight-card">
                             <img
                                 src="./images/batanes-card.webp"
-                                class="card-img-top img-fluid"
+                                class="flight-card-photo"
                                 alt="batanes"
                             />
-                            <div class="card-body">
-                                <p class="card-text p-1 m-1">
-                                    The wind’s playground
+                            <div class="flight-card-body">
+                                <div class="flight-card-main">
+                                    <p class="flight-card-tagline">
+                                        The wind’s playground
+                                    </p>
+                                    <h3 class="flight-card-title">Batanes</h3>
+                                </div>
+                                <p class="flight-card-fare">
+                                    <span class="flight-card-fare-from">From</span>
+                                    <span class="fare-price"
+                                        ><span class="fare-currency">PHP</span>
+                                        <span class="fare-amount">2,500</span></span
+                                    >
                                 </p>
-                                <h5 class="card-title">Batanes</h5>
-                                <div
-                                    class="specifics-details d-flex flex-column flex-md-row justify-content-center pt-3 pt-md-2"
-                                >
-                                    <p class="col-12 col-md-4">
-                                        Departure: Manila - Batanes
+                                <div class="flight-card-route">
+                                    <p class="route-line">
+                                        <span>Manila</span>
+                                        <span class="route-line-rule" aria-hidden="true"></span>
+                                        <span class="visually-hidden">to</span>
+                                        <span>Batanes</span>
                                     </p>
-                                    <span class="d-none d-md-block">|</span>
-                                    <p class="col-12 col-md-3">
-                                        Duration: 1h 20m
-                                    </p>
-                                    <span class="d-none d-md-block">|</span>
-                                    <p class="col-12 col-md-3">
-                                        Starting from: &#8369;2500
+                                    <p class="flight-card-duration">
+                                        <span class="visually-hidden">Flight time</span>
+                                        <time datetime="PT1H20M">1H 20M</time>
                                     </p>
                                 </div>
-
                                 <a
                                     href="./batanes.html"
-                                    class="card-link text-reset text-decoration-none"
-                                >
-                                    <img
-                                        src="./images/next-white.png"
-                                        alt=""
-                                        class="img-fluid arrow-next"
-                                    />
-                                    Hear the wind’s whispers</a
+                                    class="flight-card-link stretched-link"
+                                    ><svg
+                                        class="flight-card-arrow"
+                                        viewBox="0 0 16 16"
+                                        width="16"
+                                        height="16"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                    >
+                                        <path d="M3 8H12M8.5 11.5L12 8L8.5 4.5" /></svg
+                                    >Hear the wind’s whispers</a
                                 >
                             </div>
-                        </div>
-                    </div>
-                </div>
-                <div
-                    class="d-flex flex-column flex-md-row col-10 offset-1 col-md-8 offset-md-2 py-0 py-md-3"
-                >
-                    <div
-                        class="justify-content-start me-0 me-md-3 my-3 my-md-0 common-card text-center flex-fill"
-                    >
-                        <div class="card border-0 bg-transparent rounded-0">
+                        </li>
+                        <li class="flight-card">
                             <img
                                 src="./images/benguet-card.webp"
-                                class="card-img-top img-fluid"
+                                class="flight-card-photo"
                                 alt="benguet"
                             />
-                            <div class="card-body">
-                                <p class="card-text p-1 m-1">
-                                    The dwelling of the high god
+                            <div class="flight-card-body">
+                                <div class="flight-card-main">
+                                    <p class="flight-card-tagline">
+                                        The dwelling of the high god
+                                    </p>
+                                    <h3 class="flight-card-title">Benguet</h3>
+                                </div>
+                                <p class="flight-card-fare">
+                                    <span class="flight-card-fare-from">From</span>
+                                    <span class="fare-price"
+                                        ><span class="fare-currency">PHP</span>
+                                        <span class="fare-amount">2,500</span></span
+                                    >
                                 </p>
-                                <h5 class="card-title">Benguet</h5>
-                                <div
-                                    class="specifics-details d-flex flex-column flex-md-row justify-content-center pt-3 pt-md-2"
-                                >
-                                    <p class="col-12 col-md-4">
-                                        Departure: Manila - Benguet
+                                <div class="flight-card-route">
+                                    <p class="route-line">
+                                        <span>Manila</span>
+                                        <span class="route-line-rule" aria-hidden="true"></span>
+                                        <span class="visually-hidden">to</span>
+                                        <span>Benguet</span>
                                     </p>
-                                    <span class="d-none d-md-block">|</span>
-                                    <p class="col-12 col-md-3">
-                                        Duration: 1h 20m
-                                    </p>
-                                    <span class="d-none d-md-block">|</span>
-                                    <p class="col-12 col-md-3">
-                                        Starting from: &#8369;2500
+                                    <p class="flight-card-duration">
+                                        <span class="visually-hidden">Flight time</span>
+                                        <time datetime="PT1H20M">1H 20M</time>
                                     </p>
                                 </div>
                                 <a
                                     href="./benguet.html"
-                                    class="card-link text-reset text-decoration-none"
-                                >
-                                    <img
-                                        src="./images/next-white.png"
-                                        alt=""
-                                        class="img-fluid arrow-next"
-                                    />
-                                    Reach the Sea of Clouds</a
+                                    class="flight-card-link stretched-link"
+                                    ><svg
+                                        class="flight-card-arrow"
+                                        viewBox="0 0 16 16"
+                                        width="16"
+                                        height="16"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                    >
+                                        <path d="M3 8H12M8.5 11.5L12 8L8.5 4.5" /></svg
+                                    >Reach the Sea of Clouds</a
                                 >
                             </div>
-                        </div>
-                    </div>
-                    <div
-                        class="justify-content-end common-card ms-0 ms-md-3 text-center flex-fill"
-                    >
-                        <div class="card border-0 bg-transparent rounded-0">
+                        </li>
+                        <li class="flight-card">
                             <img
                                 src="./images/quezon-card.webp"
-                                class="card-img-top img-fluid"
+                                class="flight-card-photo"
                                 alt="quezon"
                             />
-                            <div class="card-body">
-                                <p class="card-text p-1 m-1">
-                                    Mt. Banahaw, the Holy Mountain
+                            <div class="flight-card-body">
+                                <div class="flight-card-main">
+                                    <p class="flight-card-tagline">
+                                        Mt. Banahaw, the Holy Mountain
+                                    </p>
+                                    <h3 class="flight-card-title">Quezon</h3>
+                                </div>
+                                <p class="flight-card-fare">
+                                    <span class="flight-card-fare-from">From</span>
+                                    <span class="fare-price"
+                                        ><span class="fare-currency">PHP</span>
+                                        <span class="fare-amount">2,500</span></span
+                                    >
                                 </p>
-                                <h5 class="card-title">Quezon</h5>
-                                <div
-                                    class="specifics-details d-flex flex-column flex-md-row justify-content-center pt-3 pt-md-2"
-                                >
-                                    <p class="col-12 col-md-4">
-                                        Departure: Manila - Quezon
+                                <div class="flight-card-route">
+                                    <p class="route-line">
+                                        <span>Manila</span>
+                                        <span class="route-line-rule" aria-hidden="true"></span>
+                                        <span class="visually-hidden">to</span>
+                                        <span>Quezon</span>
                                     </p>
-                                    <span class="d-none d-md-block">|</span>
-                                    <p class="col-12 col-md-3">
-                                        Duration: 1h 20m
-                                    </p>
-                                    <span class="d-none d-md-block">|</span>
-                                    <p class="col-12 col-md-3">
-                                        Starting from: &#8369;2500
+                                    <p class="flight-card-duration">
+                                        <span class="visually-hidden">Flight time</span>
+                                        <time datetime="PT1H20M">1H 20M</time>
                                     </p>
                                 </div>
                                 <a
                                     href="./quezon.html"
-                                    class="card-link text-reset text-decoration-none"
-                                >
-                                    <img
-                                        src="./images/next-white.png"
-                                        alt=""
-                                        class="img-fluid arrow-next"
-                                    />
-                                    Ascend into the unknown</a
+                                    class="flight-card-link stretched-link"
+                                    ><svg
+                                        class="flight-card-arrow"
+                                        viewBox="0 0 16 16"
+                                        width="16"
+                                        height="16"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                    >
+                                        <path d="M3 8H12M8.5 11.5L12 8L8.5 4.5" /></svg
+                                    >Ascend into the unknown</a
                                 >
                             </div>
-                        </div>
-                    </div>
-                </div>
-                <div
-                    class="d-flex flex-column flex-md-row col-10 offset-1 col-md-8 offset-md-2 pt-0 pb-3 py-md-3"
-                >
-                    <div
-                        class="justify-content-start me-0 me-md-3 my-3 my-md-0 common-card text-center flex-fill"
-                    >
-                        <div class="card border-0 bg-transparent rounded-0">
+                        </li>
+                        <li class="flight-card">
                             <img
                                 src="./images/samar-card.webp"
-                                class="card-img-top img-fluid"
+                                class="flight-card-photo"
                                 alt="samar"
                             />
-                            <div class="card-body">
-                                <p class="card-text p-1 m-1">
-                                    The Invisible Metropolis
+                            <div class="flight-card-body">
+                                <div class="flight-card-main">
+                                    <p class="flight-card-tagline">
+                                        The Invisible Metropolis
+                                    </p>
+                                    <h3 class="flight-card-title">Samar</h3>
+                                </div>
+                                <p class="flight-card-fare">
+                                    <span class="flight-card-fare-from">From</span>
+                                    <span class="fare-price"
+                                        ><span class="fare-currency">PHP</span>
+                                        <span class="fare-amount">2,500</span></span
+                                    >
                                 </p>
-                                <h5 class="card-title">Samar</h5>
-                                <div
-                                    class="specifics-details d-flex flex-column flex-md-row justify-content-center pt-3 pt-md-2"
-                                >
-                                    <p class="col-12 col-md-4">
-                                        Departure: Manila - Samar
+                                <div class="flight-card-route">
+                                    <p class="route-line">
+                                        <span>Manila</span>
+                                        <span class="route-line-rule" aria-hidden="true"></span>
+                                        <span class="visually-hidden">to</span>
+                                        <span>Samar</span>
                                     </p>
-                                    <span class="d-none d-md-block">|</span>
-                                    <p class="col-12 col-md-3">
-                                        Duration: 1h 20m
-                                    </p>
-                                    <span class="d-none d-md-block">|</span>
-                                    <p class="col-12 col-md-3">
-                                        Starting from: &#8369;2500
+                                    <p class="flight-card-duration">
+                                        <span class="visually-hidden">Flight time</span>
+                                        <time datetime="PT1H20M">1H 20M</time>
                                     </p>
                                 </div>
                                 <a
                                     href="./samar.html"
-                                    class="card-link text-reset text-decoration-none"
-                                >
-                                    <img
-                                        src="./images/next-white.png"
-                                        alt=""
-                                        class="img-fluid arrow-next"
-                                    />
-                                    Walk among the enchanments</a
+                                    class="flight-card-link stretched-link"
+                                    ><svg
+                                        class="flight-card-arrow"
+                                        viewBox="0 0 16 16"
+                                        width="16"
+                                        height="16"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                    >
+                                        <path d="M3 8H12M8.5 11.5L12 8L8.5 4.5" /></svg
+                                    >Walk among the enchantments</a
                                 >
                             </div>
-                        </div>
-                    </div>
-                    <div
-                        class="justify-content-end common-card ms-0 ms-md-3 text-center flex-fill"
-                    >
-                        <div class="card border-0 bg-transparent rounded-0">
+                        </li>
+                        <li class="flight-card">
                             <img
                                 src="./images/siquijor-card.webp"
-                                class="card-img-top img-fluid"
+                                class="flight-card-photo"
                                 alt="siquijor"
                             />
-                            <div class="card-body">
-                                <p class="card-text p-1 m-1">
-                                    The Mystic Island
+                            <div class="flight-card-body">
+                                <div class="flight-card-main">
+                                    <p class="flight-card-tagline">
+                                        The Mystic Island
+                                    </p>
+                                    <h3 class="flight-card-title">Siquijor</h3>
+                                </div>
+                                <p class="flight-card-fare">
+                                    <span class="flight-card-fare-from">From</span>
+                                    <span class="fare-price"
+                                        ><span class="fare-currency">PHP</span>
+                                        <span class="fare-amount">2,500</span></span
+                                    >
                                 </p>
-                                <h5 class="card-title">Siquijor</h5>
-                                <div
-                                    class="specifics-details d-flex flex-column flex-md-row justify-content-center pt-3 pt-md-2"
-                                >
-                                    <p class="col-12 col-md-4">
-                                        Departure: Manila - Siquijor
+                                <div class="flight-card-route">
+                                    <p class="route-line">
+                                        <span>Manila</span>
+                                        <span class="route-line-rule" aria-hidden="true"></span>
+                                        <span class="visually-hidden">to</span>
+                                        <span>Siquijor</span>
                                     </p>
-                                    <span class="d-none d-md-block">|</span>
-                                    <p class="col-12 col-md-3">
-                                        Duration: 1h 20m
-                                    </p>
-                                    <span class="d-none d-md-block">|</span>
-                                    <p class="col-12 col-md-3">
-                                        Starting from: &#8369;2500
+                                    <p class="flight-card-duration">
+                                        <span class="visually-hidden">Flight time</span>
+                                        <time datetime="PT1H20M">1H 20M</time>
                                     </p>
                                 </div>
                                 <a
                                     href="./siquijor.html"
-                                    class="card-link text-reset text-decoration-none"
-                                >
-                                    <img
-                                        src="./images/next-white.png"
-                                        alt=""
-                                        class="img-fluid arrow-next"
-                                    />
-                                    Gaze into the hidden realm</a
+                                    class="flight-card-link stretched-link"
+                                    ><svg
+                                        class="flight-card-arrow"
+                                        viewBox="0 0 16 16"
+                                        width="16"
+                                        height="16"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                    >
+                                        <path d="M3 8H12M8.5 11.5L12 8L8.5 4.5" /></svg
+                                    >Gaze into the hidden realm</a
                                 >
                             </div>
-                        </div>
-                    </div>
+                        </li>
+                    </ul>
                 </div>
             </section>
         </main>
-        <footer id="footer-subpage" class="container-fluid m-0 p-0">
+        <footer id="footer-subpage" class="container-fluid m-0 px-0">
             <div
                 id="last-footer-subpage"
                 class="col-10 offset-1 col-md-8 offset-md-2"
             >
-                <div
-                    class="d-flex flex-column flex-md-row align-items-md-start"
-                >
-                    <div class="col-12 col-md-8 pt-3">
-                        <ul
-                            class="list-unstyled d-flex flex-column flex-md-row flex-wrap mb-3"
-                        >
-                            <li class="footer-link me-md-3">
-                                <a href="./contact.html">Contact us</a>
-                            </li>
-                            <li class="footer-link mx-md-3">Privacy Policy</li>
-                            <li class="footer-link mx-md-3">
-                                Terms and Conditions
-                            </li>
-                        </ul>
-
-                        <p
-                            id="copyright"
-                            class="my-4 my-md-0 text-center text-md-start"
-                        >
-                            © 2026 The Hiraya Group. All Rights Reserved.
-                        </p>
-                    </div>
-
-                    <div class="d-none d-md-flex col-md-4 justify-content-end">
-                        <div id="footer-logo-other-wrapper">
-                            <img
-                                src="./images/hirayaLogo.png"
-                                class="img-fluid h-50 w-auto mx-3 mt-3"
-                                alt="Hiraya logo"
-                            />
-                        </div>
-                    </div>
+                <div class="footer-subpage-text">
+                    <ul class="list-unstyled footer-subpage-links">
+                        <li class="footer-link">
+                            <a href="./contact.html">Contact us</a>
+                        </li>
+                        <li class="footer-link">Privacy Policy</li>
+                        <li class="footer-link">Terms and Conditions</li>
+                    </ul>
+                    <p id="copyright">
+                        © 2026 The Hiraya Group. All Rights Reserved.
+                    </p>
+                </div>
+                <div id="footer-logo-other-wrapper" class="d-none d-md-flex">
+                    <img
+                        src="./images/hirayaLogoSymbol.png"
+                        alt=""
+                        class="footer-logo-symbol"
+                    />
+                    <img
+                        src="./images/hirayaLogoText.png"
+                        alt="Hiraya logo"
+                        class="footer-logo-text"
+                    />
                 </div>
             </div>
         </footer>

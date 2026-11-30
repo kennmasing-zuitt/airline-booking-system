@@ -3,7 +3,6 @@
 @import url("./contact.css");
 @import url("./common.css");
 @import url("./flightDetails.css");
-@import url("./flightListings.css");
 
 :root {
     --bg-dark: #091f1f;

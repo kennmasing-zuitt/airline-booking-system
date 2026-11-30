@@ -1,34 +1,296 @@
+/*
+ * Hiraya Flight listings (flightListings.html) in the "Mystical Escape" theme.
+ * Load after theme.css and subpage.css. Tokens come from theme.css; see DESIGN.md.
+ */
+
 #flight-listing-content {
-    background: linear-gradient(
-        100deg,
-        var(--bg-dark) 0%,
-        var(--bg-mid) 55%,
-        #223e84 100%
-    );
-    min-height: 100vh;
+    padding: var(--spacing-xxl) 0 96px;
+    background: var(--color-background);
+}
+
+/* ---------- results header: count on the left, origin on the right ---------- */
+.flight-listing-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-sm) var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-concrete);
+}
+
+.flight-listing-header > * {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+/* ---------- the stack: one card per row, every card as tall as the tallest ---------- */
+.flight-listing-cards {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: var(--spacing-lg);
+    container: listing / inline-size;
+}
+
+/* flight-card (DESIGN.md: components) */
+.flight-card {
+    position: relative; /* the link's stretched hit area covers the whole card */
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background-color: var(--color-surface);
+    transition: background-color 0.2s ease;
+}
+
+/* hover/focus: lighter fill plus a 2px teal left edge, drawn above the photo */
+.flight-card::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background-color: var(--color-secondary);
+    opacity: 0;
+}
+
+.flight-card:hover,
+.flight-card:focus-within {
+    background-color: var(--color-surface-raised);
+}
+
+.flight-card:hover::before,
+.flight-card:focus-within::before {
+    opacity: 1;
+}
+
+/* keyboard focus rings the whole card (the link's hit area), not just its text */
+.flight-card:has(.flight-card-link:focus-visible) {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
+.flight-card .flight-card-link:focus-visible {
+    outline: none !important;
+}
+
+/* phones: the photo on top, in its own 474:150 shape */
+.flight-card-photo {
+    display: block;
+    width: 100%;
     height: auto;
-    overflow-y: visible;
+    aspect-ratio: 474 / 150;
+    object-fit: cover;
 }
 
-#flight-listing-content {
-    padding-bottom: calc(4.5vw + 3vh);
+.flight-card-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+        "main"
+        "route"
+        "fare"
+        "link";
+    gap: var(--spacing-md);
+    min-width: 0;
+    padding: var(--spacing-lg);
+    container: card-body / inline-size; /* sizes the tagline */
 }
 
-@media (orientation: portrait) {
-    #flight-listing-content {
-        padding-bottom: calc(3vw + 4.5vh);
+/* ---------- card content ---------- */
+.flight-card-main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    min-width: 0;
+}
+
+.flight-card-main > * {
+    margin: 0;
+}
+
+/* taglines stay on one line: the text scales with the card body's own width
+   (container query units; 100cqi = the body's content box, padding excluded).
+   21.5 = width of the longest tagline ("Mt. Banahaw, the Holy Mountain",
+   measured 20.97) in font-sizes at 0.12em tracking, plus a little room.
+   Never larger than the 12px label size. */
+.flight-card-tagline {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-family: var(--font-label);
+    font-size: min(0.75rem, calc(100cqi / 21.5));
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* card-title: Gloock headline size inside the card */
+.flight-card-title {
+    color: var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+}
+
+/* fare-price: white DM Mono; the currency code in a smaller Jura label */
+.flight-card-fare {
+    grid-area: fare;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin: 0;
+}
+
+.flight-card-fare-from,
+.fare-currency {
+    color: var(--color-text-muted);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+.fare-price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--spacing-sm);
+    color: var(--color-text-strong);
+    font-family: var(--font-data);
+    font-size: 2rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.fare-currency {
+    letter-spacing: 0.12em;
+}
+
+/* route-line: MANILA ─── DESTINATION, a teal hairline between the places */
+.flight-card-route {
+    grid-area: route;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    min-width: 0;
+}
+
+.flight-card-route > p {
+    margin: 0;
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.route-line {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+}
+
+.route-line-rule {
+    flex: 0 0 48px;
+    height: 1px;
+    background-color: var(--color-secondary);
+}
+
+.flight-card-duration {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+}
+
+/* the one link per card: teal text, teal arrow; its hit area is the whole card */
+.flight-card-link {
+    grid-area: link;
+    display: inline-flex;
+    align-items: center;
+    align-self: end;
+    gap: var(--spacing-sm);
+    color: var(--color-secondary);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.flight-card-link:hover {
+    color: var(--color-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.flight-card-arrow {
+    flex: 0 0 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+/* ---------- layout by card width (after the base rules it overrides) ---------- */
+/* the layout follows the card's width (= the list's width), not the screen's.
+   Cards from 480px (tablets and up): the photo on the left, a third of the
+   card (320px at 960). Phones keep the photo on top. 176px is the Figma card
+   height, a floor only: content can still make a card (and so every card) taller. */
+@container listing (width >= 480px) {
+    .flight-card {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        grid-template-rows: none;
+        min-height: 176px;
+    }
+
+    .flight-card-photo {
+        height: 100%;
+        aspect-ratio: auto;
     }
 }
 
-.specifics-details {
-    color: var(--text-muted) !important;
-    line-height: 1.4;
-    font-family: var(--font-inter);
-    font-weight: 200;
-    font-size: 10px;
+/* cards from 840px (a body of 560px): name and fare on top, route and link
+   below. Narrower bodies stack everything in one column, as on phones. */
+@container listing (width >= 840px) {
+    .flight-card-body {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            "main fare"
+            "route link";
+        align-content: space-between;
+        column-gap: var(--spacing-lg);
+    }
+
+    .flight-card-fare {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--spacing-xs);
+    }
+
+    .flight-card-link {
+        align-self: end;
+        justify-self: end;
+    }
 }
 
-.arrow-next {
-    height: calc(0.75vw + 0.5vh) !important;
-    margin: 0 2px 2px 0 !important;
+@media (prefers-reduced-motion: reduce) {
+    .flight-card {
+        transition: none;
+    }
 }
