@@ -359,6 +359,33 @@
     }
 }
 
+/* ---------- tablets (768–1199px) ---------- */
+@media screen and (768px <= width < 1200px) {
+    /* footer link columns: a 16px gap so neighbouring headings and links
+       never touch; the text wraps instead */
+    #footer-main .footer-column.col-md-2 {
+        padding-right: var(--spacing-md);
+    }
+
+    /* newsletter: the Subscribe button moves under the email field, full
+       width, as on phones */
+    #footer-main .newsletter {
+        flex-direction: column !important;
+    }
+
+    #footer-main .newsletter > div {
+        width: 100%;
+    }
+
+    #footer-main .newsletter > div + div {
+        margin-top: var(--spacing-md) !important;
+    }
+
+    #footer-main .newsletter .btn {
+        margin-left: 0 !important;
+    }
+}
+
 /* ---------- phones ---------- */
 @media screen and (width < 768px) {
     /* the headline runs to three lines here: reserve the third line's stretch too */
