@@ -562,10 +562,14 @@
     line-height: 1.3;
 }
 
-/* the logo slab: same plane as the navbar's, dark in both modes */
+/* the logo slab: same plane as the navbar's, dark in both modes.
+   It stands on the footer's bottom edge: the negative bottom margin cancels
+   the footer's bottom padding, the top margin keeps the footer height. */
 #footer-subpage #footer-logo-other-wrapper {
     position: static;
     flex: 0 0 auto;
+    align-self: flex-end;
+    margin: var(--spacing-xl) 0 calc(-1 * var(--spacing-xl));
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;

@@ -4,7 +4,26 @@
     "packages": {
         ".": {
             "release-type": "simple",
-            "package-name": "airline-booking-system"
+            "package-name": "airline-booking-system",
+            "extra-files": [
+                "about.html",
+                "antique.html",
+                "batanes.html",
+                "benguet.html",
+                "bookingAntique.html",
+                "bookingBatanes.html",
+                "bookingBenguet.html",
+                "bookingQuezon.html",
+                "bookingSamar.html",
+                "bookingSiquijor.html",
+                "confirmation.html",
+                "contact.html",
+                "flightListings.html",
+                "index.html",
+                "quezon.html",
+                "samar.html",
+                "siquijor.html"
+            ]
         }
     }
 }

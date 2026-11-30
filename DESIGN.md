@@ -240,7 +240,7 @@ The front matter holds the Dark values, which are the default. Light mode uses t
 - **text** #1F3036 · **text-strong** #04141A · **text-muted** #53646A
 - **error** #AE3519
 
-The logo slab stays dark in both modes on purpose, because the logo art is white. The social icons are white files; in Light mode they are inverted to ink.
+The logo slab stays dark in both modes on purpose, because the logo art is white. The header slab hangs from the top edge with its teal line at the bottom; the footer slab stands on the bottom edge with its teal line on top. The social icons are white files; in Light mode they are inverted to ink.
 
 In code the tokens live in `theme.css` as `--color-*` custom properties (Dark in `:root`, Light in a `prefers-color-scheme` block), with the site's older variable names pointed at them. Figma file: "Hiraya — Mystical Escape Theme" (variables in a `Color` collection with Dark and Light modes).
 
