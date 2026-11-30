@@ -246,14 +246,14 @@ In code the tokens live in `theme.css` as `--color-*` custom properties (Dark in
 
 ## Typography
 
-- **Gloock, display and headline:** the stretched serif. The hero `h1` is set in `display` as a **hollow outline** (`color: transparent; -webkit-text-stroke: 1.5px` in Text Strong), stretched vertically with `transform: scaleY(1.45)` from the top-left origin. A transform doesn't change layout, so reserve the extra height with a bottom margin (about 1.2em for two lines, so stretched descenders clear the next line). Keep it at 48px or larger so the 1.5px stroke stays readable, and give browsers without `text-stroke` solid text (`@supports not`). Use it once per screen.
+- **Gloock, display and headline:** the stretched serif. The hero `h1` is set in `display` as a **hollow outline** (`color: transparent; -webkit-text-stroke: 1.5px` in Text Strong), stretched vertically with `transform: scaleY(1.45)` from the top-left origin. A transform doesn't change layout, so reserve the extra height with a bottom margin (about 1.2em plus 16px for two lines, 1.6em plus 16px for three on phones, so stretched descenders clear the next line). Size on the home page: `clamp(3.5rem, 1.5rem + 6.5vw, 9rem)`. Keep it at 48px or larger so the 1.5px stroke stays readable, and give browsers without `text-stroke` solid text (`@supports not`). Use it once per screen.
 - **Instrument Sans, title and body:** the readable face the poster never needed. Body text stays to one or two sentences: fare rules and baggage notes.
 - **Jura, label:** uppercase with wide tracking (0.32em). For field labels, step names, button text and section markers: FROM, TO, DEPART, PASSENGERS, CONTINUE.
 - **DM Mono, data-lg and data-md:** everything a traveller compares: flight numbers (LG 0412), times (06:40), airport codes (MNL / TAC), prices, seat numbers (14A), booking references. Use `font-variant-numeric: tabular-nums` so columns line up.
 
 ## Layout
 
-- **Grid:** 12 narrow columns, 24px gutters, 80px outer margin on desktop. On mobile: 4 columns, 20px margins. All content sits on the hard left column edge, and nothing is centred except short rows of equal items (e.g. the three "Why Hiraya" photos).
+- **Grid:** 12 narrow columns, 24px gutters, 80px outer margin on desktop. On mobile: 4 columns, 20px margins. All content sits on the hard left column edge, and nothing is centred except short rows of equal items (e.g. the "Why Journey With Hiraya?" heading and its three photos).
 - **Spacing:** 8px base scale (`xs` 4 to `xxl` 64).
 - **Opposing weights:** each screen pairs a dense mass with an open contour. Results go on columns 1–7 and the trip summary or open space on 9–12; the seat map on 1–6 and seat details with the price on 8–12. Never mirror.
 

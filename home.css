@@ -25,11 +25,11 @@
     max-width: 11ch;
     /* transform does not change layout: reserve the extra 0.45 x 2 lines of height
        plus the stretched descenders (p, y) so they clear the subheading */
-    margin-bottom: 1.2em;
+    margin-bottom: calc(1.2em + var(--spacing-md));
     color: transparent !important;
     -webkit-text-stroke: 1.5px var(--color-text-strong);
     font-family: var(--font-display);
-    font-size: clamp(3rem, 2rem + 4vw, 6rem);
+    font-size: clamp(3.5rem, 1.5rem + 6.5vw, 9rem);
     font-weight: 400;
     line-height: 0.95;
     letter-spacing: 0.02em;
@@ -58,6 +58,8 @@
     position: relative;
     z-index: 2;
     margin-top: var(--spacing-lg);
+    /* keeps the buttons off the search tabs on short screens */
+    margin-bottom: var(--spacing-xl);
 }
 
 /* ---------- search tabs: a quiet step row ---------- */
@@ -187,6 +189,42 @@
     padding: 0 !important;
 }
 
+/* side by side: the cards share one row grid (subgrid), so tagline, title and
+   link line up across all three even when a tagline wraps to more lines */
+@media screen and (width >= 768px) {
+    #featured-destination-cards {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--spacing-lg);
+    }
+
+    #featured-destination-cards > .common-card {
+        display: grid;
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        width: auto;
+    }
+
+    #featured-destination-cards .card,
+    #featured-destination-cards .card-body {
+        display: contents;
+    }
+
+    #landing-2 #featured-destination-cards .card-text {
+        align-self: end;
+        padding: var(--spacing-lg) var(--spacing-lg) 0 !important;
+    }
+
+    #landing-2 #featured-destination-cards .card-title {
+        padding: 0 var(--spacing-lg);
+    }
+
+    #landing-2 #featured-destination-cards .card-link {
+        padding: 0 var(--spacing-lg) var(--spacing-lg);
+    }
+}
+
 #landing-2 .common-card .card-title {
     margin-bottom: var(--spacing-md);
 }
@@ -240,10 +278,6 @@
     padding-top: var(--spacing-xxl);
 }
 
-#landing-4-wrapper > .text-center {
-    text-align: left !important;
-}
-
 #landing-4 .text-light {
     color: var(--color-text-strong) !important;
 }
@@ -295,6 +329,11 @@
 
 /* ---------- phones ---------- */
 @media screen and (width < 768px) {
+    /* the headline runs to three lines here: reserve the third line's stretch too */
+    #landing-mainheading-wrapper > h1 {
+        margin-bottom: calc(1.6em + var(--spacing-md));
+    }
+
     #landing .btn.btn-secondary-outline,
     #landing #view-flights-btn {
         padding: var(--spacing-md);
